@@ -57,6 +57,8 @@ async function refresh() {
 }
 
 function updateButtons() {
+  $("fc-train").disabled = model.busy || !$("dataset-select").value;
+  $("dataset-select").disabled = model.busy;
   ["upload-document", "upload-dataset", "synthetic-dataset", "refresh-history"].forEach((id) => { $(id).disabled = model.busy; });
   $("add-candidate").disabled = model.busy || !model.document;
   $("confirm-review").disabled = model.busy || !model.rows.some((row) => row.confirmed) || !$("review-confirm").checked || !$("reviewer").value.trim();
@@ -130,6 +132,8 @@ function inspect(index) {
 
 function renderDataset() {
   const dataset = model.state.datasets.find((row) => row.id === $("dataset-select").value);
+  $("fc-dataset").textContent = dataset ? dataset.name + " · " + dataset.manifest.counts.market_rows.toLocaleString() + " 条行情" : "未选择研究数据";
+  clearForecast();
   if (!dataset) { $("dataset-summary").textContent = "尚未选择数据集"; updateButtons(); return; }
   const manifest = dataset.manifest;
   $("dataset-summary").innerHTML = `<span class="badge ${manifest.evidence_mode === "synthetic" ? "warn" : "neutral"}">${modeLabel(manifest.evidence_mode)}</span><p>${manifest.counts.assets} 个资产 · ${manifest.counts.days} 个观察日<br>行情 ${manifest.counts.market_rows.toLocaleString()} 行 / 财务 ${manifest.counts.financial_rows.toLocaleString()} 行</p><div class="hash">market SHA-256 ${manifest.sha256["market.csv"]}</div><div class="links">${link(dataset.downloads.manifest, "数据清单")}${link(dataset.downloads.market, "行情")}${link(dataset.downloads.financial, "财务")}</div>`;
@@ -139,6 +143,28 @@ function renderDataset() {
 
 function renderHistory() {
   $("history-list").innerHTML = model.state.jobs.length ? model.state.jobs.map((job) => `<button class="history-item ${model.job?.id === job.id ? "active" : ""}" data-job="${job.id}"><strong>${escapeHtml(job.name)}</strong><span>${new Date(job.created_at).toLocaleString("zh-CN")}</span><span>${labelStatus(job.status)} · ${job.evidence_mode === "synthetic" ? "合成" : "用户数据"}</span></button>`).join("") : '<p class="muted">暂无运行记录</p>';
+}
+
+function clearForecast() {
+  Forecast.stop();
+  $("forecast").hidden = true;
+  $("fc-state").textContent = "";
+  $("fc-downloads").replaceChildren();
+}
+
+function renderForecast(job) {
+  model.job = job;
+  $("dataset-select").value = job.dataset_id;
+  renderDataset();
+  renderHistory();
+  $("fc-state").textContent = job.status === "completed" ?
+    "权重复核通过 · " + job.verified.rows.toLocaleString() + " 条测试记录 · " + new Date(job.created_at).toLocaleString("zh-CN") :
+    job.error || labelStatus(job.status);
+  if (job.status !== "completed") return;
+  $("forecast").hidden = false;
+  Forecast.show($("forecast"), job.result);
+  const titles = {study:"配置与训练记录", metrics:"指标表", predictions:"逐条预测", weights:"网络权重", checksums:"校验清单"};
+  $("fc-downloads").innerHTML = Object.entries(job.downloads).map(([k,url])=>link(url,titles[k])).join("");
 }
 
 function renderResult(job) {
@@ -232,6 +258,20 @@ $("synthetic-dataset").addEventListener("click", () => work("正在生成独立�
   const dataset = await api("/api/datasets/synthetic", {}); await refresh(); $("dataset-select").value = dataset.id; renderDataset(); notice("已生成10080条行情和240条财务记录，仅供流程验证。");
 }));
 $("dataset-select").addEventListener("change", renderDataset);
+$("fc-train").addEventListener("click", () => work("正在本机训练并复核预测…", async () => {
+  clearForecast();
+  $("fc-state").textContent = "训练中 · 正在选择模型参数并验证权重";
+  try {
+    const job = await api("/api/forecasts", {dataset_id:$("dataset-select").value, protocol:"seven-factor-v1"});
+    await refresh();
+    renderForecast(job);
+    notice(job.status === "completed" ? "训练完成，已保存测试预测及训练记录。" : job.error,
+           job.status === "completed" ? "" : "error");
+  } catch (error) {
+    $("fc-state").textContent = error.message;
+    throw error;
+  }
+}));
 $("candidate-body").addEventListener("input", (event) => {
   const input = event.target;
   if (!input.dataset.field) return;
@@ -298,8 +338,13 @@ $("run-form").addEventListener("submit", (event) => {
 });
 $("history-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-job]");
-  if (button) work("正在打开历史结果…", async () => { renderResult(await api(`/api/jobs/${button.dataset.job}`)); $("results").scrollIntoView({block: "start"}); notice("已打开持久化运行结果"); });
+  if (button) work("正在打开历史结果…", async () => {
+    const job = await api(`/api/jobs/${button.dataset.job}`);
+    if (job.kind === "forecast") renderForecast(job); else renderResult(job);
+    $(job.kind === "forecast" ? "predict" : "results").scrollIntoView({block:"start"});
+    notice("已打开持久化运行结果");
+  });
 });
 $("refresh-history").addEventListener("click", () => work("正在刷新历史…", async () => { await refresh(); notice("历史已刷新"); }));
-window.addEventListener("resize", () => { if (model.job?.result) drawChart(model.job.result.factors); });
+window.addEventListener("resize", () => { if (model.job?.result?.factors) drawChart(model.job.result.factors); });
 work("正在打开本机研究空间…", async () => { await refresh(); $("notice").hidden = true; });

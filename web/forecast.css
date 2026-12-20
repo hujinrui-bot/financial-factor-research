@@ -1,0 +1,73 @@
+#forecast {font-variant-numeric:tabular-nums; color:var(--ink); min-width:0}
+#forecast p {color:#4e646b; font-size:12px; line-height:1.7; margin:7px 0}
+.fc-top, .fc-row, .fc-switch, .fc-legend, .fc-toolbar, .fc-slider {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap
+}
+.fc-top, .fc-row {justify-content:space-between}
+.fc-top h2 {font-size:21px}
+.fc-top .fc-switch {background:#eef2f4; gap:2px; border-radius:6px; padding:3px}
+.fc-switch button {background:transparent; color:#43545c; border:0; padding:6px 14px; font-size:13px; min-height:32px}
+.fc-switch button[aria-pressed=true] {background:#1c383e; color:white}
+.fc-strip {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:12px 0 0; padding:12px 0; background:#f3f7f7; border-block:1px solid #dfe7e7}
+.fc-strip div {padding:0 18px; border-left:1px solid #d6e1e2}
+.fc-strip div:first-child {border:none}
+.fc-strip span,.fc-row span,.fc-toolbar {font-size:12px; color:#53686e}
+.fc-strip b {display:block; font-size:21px; font-weight:620; line-height:1.5}
+.fc-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin:14px 0}
+.fc-grid.fc-single {display:block}
+.fc-training {border-top:1px solid #dce3e5; padding-top:12px}
+.fc-column {min-width:0}
+.fc-row {margin-bottom:8px; min-height:34px}
+.fc-row h3 {font-weight:650; font-size:15px; margin:0}
+#forecast .fc-toolbar select {width:auto; min-height:32px; padding:4px 7px; font-size:12px}
+#forecast .table-scroll {border:none; border-radius:0; border-bottom:1px solid var(--line)}
+#forecast table {min-width:408px}
+#forecast :is(td,th) {white-space:nowrap; font-size:12px; padding:7px; text-align:right}
+#forecast th:first-child {text-align:left}
+#forecast tbody th {font-weight:500; color:var(--ink); background:transparent; border-top:1px solid var(--line)}
+#fc-summary tbody tr:last-child,.fc-selected {background:#e8f5f0; color:#085c4d; font-weight:650}
+#forecast canvas {display:block; width:100%; height:169px}
+#fc-compare {cursor:pointer}
+.fc-legend {font-size:12px; gap:14px; margin-bottom:3px}
+.fc-legend span {color:#077763}
+.fc-legend span:nth-child(2) {color:#345eae}
+.fc-legend span:last-child {color:#a14a23}
+.fc-legend span:before {display:inline-block; content:""; vertical-align:middle; width:12px; margin-right:5px; border-top:2px solid currentColor}
+.fc-slider {flex-wrap:nowrap; font-size:12px; padding-top:6px}
+#fc-play {min-height:30px; min-width:32px; display:grid; place-items:center; padding:4px; color:#126954}
+#forecast input[type=range] {height:30px; min-height:0; min-width:0; flex:1; padding:0; cursor:pointer; accent-color:#106e5d}
+#fc-progress {flex:0 0 72px; text-align:right}
+#fc-formulas {white-space:pre-wrap; font:12px/1.8 ui-monospace,Consolas,monospace; overflow-wrap:anywhere}
+#fc-ablation {border-left:3px solid #6a9b91; padding-left:13px; margin:18px 0 12px}
+#fc-ablation h3 {margin:0; font-size:14px}
+#forecast details {margin:10px 0 0}
+#forecast summary {color:#176b55}
+.fc-launch {display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+.fc-launch p {margin:0; flex:1; min-width:170px; color:#485f67; font-size:12px}
+.fc-launch strong {display:block; color:#192f35; font-size:14px}
+#fc-train {min-width:120px}
+@media(max-width:1150px) {
+  .fc-grid {gap:20px}
+  .sidebar + main .fc-grid {display:block}
+  .fc-grid .fc-column+.fc-column {margin-top:8px}
+}
+@media(max-width:940px) {
+  .fc-grid {display:block}
+  .fc-grid .fc-column+.fc-column {margin-top:16px}
+  .fc-strip div {padding:0 12px}
+  .fc-strip b {font-size:18px}
+  .fc-strip span {font-size:11px}
+}
+@media(max-width:700px) {
+  .fc-strip {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:12px}
+  .fc-strip div:nth-child(odd) {border:0}
+  #forecast .fc-top h2 {font-size:18px}
+  .fc-row {gap:4px}
+  .fc-legend {gap:7px; font-size:11px}
+  .fc-legend span:before {width:8px; margin-right:3px}
+  #forecast .fc-toolbar select {padding-inline:4px}
+  #forecast :is(td,th) {font-size:11px; padding:6px 4px}
+  #forecast table {min-width:324px}
+  #forecast :is(#fc-summary,#fc-detail) th:first-child {position:sticky; left:0; background:#f2f6f6}
+  .fc-training {padding-top:8px}
+}

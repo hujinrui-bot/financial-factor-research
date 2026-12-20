@@ -17,14 +17,19 @@ def main():
     annual = load_document(ROOT/"web/templates/annual.html")["statements"]
     study = json.loads(read("examples/robustness/replications.json"))
     pdf = json.loads(read("examples/extraction_benchmark/real_pdf/benchmark.json"))["extractions"]
-    data = json.dumps(dict(annual=annual, experiment=study,
+    forecast = json.loads(read("examples/forecast/study.json"))
+    if (forecast["design"] != "paired" or forecast["evidence_mode"] != "synthetic"
+            or forecast["protocol"].get("masked") or len(forecast["runs"]) != 20):
+        raise ValueError("公开审阅页只接受已归档的 20 批合成预测实验")
+    ablation = json.loads(read("examples/forecast/ablation.json"))
+    data = json.dumps(dict(annual=annual, experiment=study, forecast=forecast, ablation=ablation,
                            pdf=[dict(name=r["name"], category=r["category"], page=r["evidence"]["page"]) for r in pdf]),
                       ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     tree = html.fromstring(read("web/index.html"))
     dashboard = "".join(html.tostring(e, encoding="unicode") for e in tree.xpath("//main/header | //*[@id='annual']"))
     page = """<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>财报因子研究 · 实验记录</title><style>""" + read("web/styles.css") + read("web/research.css") + """
+<title>财报因子研究 · 实验记录</title><style>""" + read("web/styles.css") + read("web/research.css") + read("web/forecast.css") + """
 body {display:block}
 main{margin:0 auto;max-width:1210px;padding:20px 28px}
 nav, .experiment-heading, .controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -39,12 +44,20 @@ p {font-size:13px;color:#4a6067;margin:7px 0;line-height:1.8}
 #batch-info{margin:14px 0}.section{margin-top:15px}
 @media(max-width:620px){main{padding:16px}#evidence{grid-template-columns:1fr}.section{padding:15px 0}}
 </style><main>
-<nav><strong>金融文档因子研究</strong><a href="#experiment">合成样本复验</a><a href="#definitions">研报证据</a>
+<nav><strong>金融文档因子研究</strong><a href="#annual">财报透视</a><a href="#forecast">MLP 收益预测</a><a href="#experiment">单因子复验</a><a href="#definitions">研报证据</a>
 <a href="https://github.com/hujinrui-bot/financial-factor-research">源代码及完整实验</a></nav>""" + dashboard + """
 <p>数据来源：微软<a href="https://www.microsoft.com/investor/reports/ar24/index.html">2024 财年报告</a>与
 <a href="https://www.microsoft.com/investor/reports/ar25/index.html">2025 财年报告</a>。9 项跨报告重复金额一致。表号及行列指整理后的摘录，
 <a href="https://github.com/hujinrui-bot/financial-factor-research/blob/main/examples/annual_case/audit.json">原表坐标</a>单独保存。
 比率为规则推导的年度描述值，未用于下方的模拟行情。</p>
+<section class="section" id="forecast"></section>
+<div class="links">
+<a href="https://github.com/hujinrui-bot/financial-factor-research/tree/main/examples/forecast">实验与复算方法</a>
+<a href="https://github.com/hujinrui-bot/financial-factor-research/blob/main/examples/forecast/metrics.csv">全部指标</a>
+<a href="https://raw.githubusercontent.com/hujinrui-bot/financial-factor-research/main/examples/forecast/weights.npz">60 组权重 ↓</a>
+<a href="https://raw.githubusercontent.com/hujinrui-bot/financial-factor-research/main/examples/forecast/predictions.csv.gz">逐条预测 ↓</a>
+</div>
+<p>误差按基点（bp）计，1 基点 = 0.01 个百分点。IC 为每日截面相关系数的均值。区间按 20 对面板重采样 10,000 次计算。数据由同一模拟机制生成，不代表真实证券收益。</p>
 <section id="experiment" class="section">
 <div class="experiment-heading"><h2>同一筛选规则，换样本后还能通过吗？</h2>
 <div class="controls"><button id="previous" aria-label="上一批" title="上一批">‹</button>
@@ -60,8 +73,11 @@ p {font-size:13px;color:#4a6067;margin:7px 0;line-height:1.8}
 <footer>公开实验记录 · 只读。新文档、数据上传与独立复算使用仓库内本地程序。</footer></main>
 <script>const $=id=>document.getElementById(id);
 function escapeHtml(value){const node=document.createElement("span");node.textContent=value;return node.innerHTML;}
-window.researchArchive=""" + data + ";\n" + read("web/annual.js") + "\n" + read("web/replications.js") + "</script></html>\n"
-    (ROOT/"docs/index.html").write_text(page,encoding="utf-8")
+window.researchArchive=""" + data + ";\n" + read("web/annual.js") + "\n" + read("web/replications.js") + "\n" + read("web/forecast.js") + """
+Forecast.show($("forecast"), window.researchArchive.forecast, window.researchArchive.ablation);
+</script></html>
+"""
+    (ROOT/"docs/index.html").write_text(page, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

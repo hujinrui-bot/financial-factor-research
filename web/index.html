@@ -6,6 +6,8 @@
   <title>因子研究台</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/forecast.css">
+  <script src="/forecast.js" defer></script>
   <script src="/app.js" defer></script>
   <script src="/annual.js" defer></script>
 </head>
@@ -15,6 +17,7 @@
     <nav aria-label="研究流程">
       <a href="#annual"><span>00</span>财报透视</a>
       <a href="#documents"><span>01</span>研报与数据</a>
+      <a href="#predict">七因子收益预测</a>
       <a href="#review"><span>02</span>候选复核</a>
       <a href="#policy"><span>03</span>验证策略</a>
       <a href="#results"><span>04</span>运行结果</a>
@@ -70,6 +73,20 @@
           <div class="synthetic-row"><span class="muted">合成数据 · 仅流程验证</span><button id="synthetic-dataset" type="button">生成合成数据</button></div>
         </div>
       </div>
+    </section>
+    <section id="predict" class="section">
+      <div class="section-heading"><h2>模型训练</h2><span class="muted">固定协议 v1 · 单面板</span></div>
+      <div class="muted">未来五期收益 · 训练 60% / 验证 20% / 测试 20% · 跨期标签剔除</div>
+      <div class="fc-launch">
+        <p><strong id="fc-dataset">未选择研究数据</strong>零收益、岭回归、梯度提升树、双隐藏层 MLP × 3</p>
+        <button type="button" id="fc-train" class="primary" disabled>训练并比较</button>
+      </div>
+      <details><summary>固定输入 · 独立于下方候选复核及验证策略</summary>
+        <p class="muted">换手持仓比、二十日动量、二十日波动率、相对成交量、季度资产盈利率、应计利润率、权益资产比。每段至少 20 个日期，每日至少 8 个资产。预测误差单位为基点，1 基点 = 0.01 个百分点。</p>
+      </details>
+      <div id="fc-state" role="status" class="muted"></div>
+      <div id="forecast" hidden></div>
+      <div class="links" id="fc-downloads"></div>
     </section>
     <section id="review" class="section">
       <div class="section-heading"><h2>候选复核 <span id="candidate-count" class="count">0</span></h2><button id="add-candidate" type="button" disabled>＋ 人工候选</button></div>

@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 import unittest
 
+import numpy as np
+import pandas as pd
+
 from factorlab.data import load_dataset
 from factorlab.extraction import load_document
 
@@ -15,6 +18,53 @@ def read(name):
 
 
 class PublishedEvidenceTests(unittest.TestCase):
+    def test_training_records_are_complete_and_not_reused_single_factor_samples(self):
+        study = read("examples/forecast/study.json")
+        self.assertEqual(study["design"], "paired")
+        self.assertEqual(study["evidence_mode"], "synthetic")
+        runs = study["runs"]
+        self.assertEqual([r["data"]["seed"] for r in runs], list(range(2100, 2120)))
+        self.assertEqual([r["external"]["seed"] for r in runs], list(range(3100, 3120)))
+        self.assertEqual(len({r[k]["sha256"]["market.csv"] for r in runs for k in ("data", "external")}), 40)
+        for run in runs:
+            for key in ("data", "external"):
+                self.assertEqual(run[key]["counts"]["market_rows"], 10080)
+                self.assertEqual(run[key]["counts"]["financial_rows"], 240)
+            split = run["splits"]
+            self.assertLess(split["train"]["last_label"], split["validation"]["first_signal"])
+            self.assertLess(split["validation"]["last_label"], split["test"]["first_signal"])
+            for name in ("mlp_11", "mlp_29", "mlp_47"):
+                trace = run["history"][name]
+                best = min(trace["trials"], key=lambda t: t["validation_rmse"])
+                self.assertEqual(trace["selected"], best["parameter"])
+                self.assertEqual(len(trace["trials"]), min(60, 8 + trace["selected"]))
+
+    def test_published_weights_predictions_and_interactive_summary_agree(self):
+        from factorlab.ablation import compare
+        from factorlab.forecast_study import _compare
+        delta = compare(ROOT / "examples/forecast", ROOT / "examples/forecast_control")
+        _compare(delta, read("examples/forecast/ablation.json"), "ablation")
+        review = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        obj, _ = json.JSONDecoder().raw_decode(review.split("window.researchArchive=", 1)[1])
+        self.assertEqual(obj["forecast"], read("examples/forecast/study.json"))
+        self.assertEqual(obj["ablation"], read("examples/forecast/ablation.json"))
+        self.assertIn('id="forecast"', review)
+
+    def test_separate_recalculation_of_the_main_comparison(self):
+        frame = pd.read_csv(ROOT / "examples/forecast/predictions.csv.gz")
+        view = frame[frame["sample"] == "temporal"]
+        models = ["ridge", "mlp_11", "mlp_29", "mlp_47"]
+        residuals = view[models].sub(view["target_return"], axis=0)
+        rmse = np.sqrt(residuals.pow(2).groupby(view.pair).mean())
+        diff = rmse[models[1:]].mean(axis=1) - rmse.ridge
+        study = read("examples/forecast/study.json")
+        primary = study["summary"]["temporal"]["paired"]["ridge"]["rmse"]
+        self.assertEqual(len(diff), 20)
+        self.assertEqual(len(frame), 75840)
+        self.assertAlmostEqual(primary["mean"], diff.mean())
+        self.assertEqual(primary["wins"], int((diff < 0).sum()))
+        self.assertAlmostEqual(primary["mean"], 0.0004941163068555305)
+
     def test_public_excerpt_and_original_cells_agree(self):
         case = read("examples/annual_case/audit.json")
         published = load_document(ROOT/"web/templates/annual.html")["statements"]

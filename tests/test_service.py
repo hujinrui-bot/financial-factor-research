@@ -170,6 +170,40 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(dataset["manifest"]["counts"]["market_rows"], 10080)
         self.assertEqual(dataset["manifest"]["counts"]["financial_rows"], 240)
 
+    def test_train_reopen_and_download_seven_factor_comparison(self):
+        dataset = self.app.synthetic_dataset()
+        payload = {"dataset_id": dataset["id"], "protocol": "seven-factor-v1"}
+        with self.service.RUN_LOCK, self.assertRaises(RuntimeError):
+            self.app.run_forecast(payload)
+        with self.assertRaises(ValueError):
+            self.app.run_forecast(dict(payload, protocol="arbitrary"))
+        job = self.app.run_forecast(payload)
+        self.assertEqual(job["status"], "completed", job.get("error"))
+        self.assertEqual(job["kind"], "forecast")
+        self.assertEqual(job["result"]["design"], "single_panel")
+        self.assertEqual(job["result"]["runs"][0]["splits"]["test"]["rows"], 1896)
+        self.assertEqual(job["verified"]["networks"], 3)
+        reopened = self.service.Workbench(self.root / "workbench")
+        self.assertEqual(reopened.get_job(job["id"])["result"], job["result"])
+        self.assertEqual(reopened.state()["jobs"][0]["kind"], "forecast")
+        for key in ("study", "weights", "predictions", "checksums", "metrics"):
+            file, _ = reopened.download("jobs", job["id"], key)
+            self.assertTrue(file.is_file())
+
+    def test_no_training_on_truncated_or_changed_data(self):
+        dataset = self.dataset()
+        payload = {"dataset_id": dataset["id"], "protocol": "seven-factor-v1"}
+        job = self.app.run_forecast(payload)
+        self.assertEqual(job["status"], "failed")
+        self.assertEqual(job["downloads"], {})
+        self.assertIn("截面不足", job["error"])
+        path, _ = self.app.download("datasets", dataset["id"], "manifest")
+        path.write_text("{}", encoding="utf-8")
+        job = self.app.run_forecast(payload)
+        self.assertEqual(job["status"], "failed")
+        self.assertIn("清单", job["error"])
+        self.assertEqual(job["downloads"], {})
+
     def test_rejects_unconfirmed_invalid_formula_policy_and_unknown_fields(self):
         doc = self.document()
         for expression in ("lag(close,-1)", "__import__('os')", "market_cap", "1"):
@@ -226,6 +260,15 @@ class WorkbenchTests(unittest.TestCase):
         response = connection.getresponse()
         self.assertEqual(response.status, 200)
         self.assertIn("因子研究台", response.read().decode())
+        connection.request("POST", "/api/forecasts", body="{}", headers={"Content-Type": "application/json"})
+        response = connection.getresponse()
+        self.assertEqual(response.status, 400)
+        response.read()
+        for file in ("forecast.js", "forecast.css"):
+            connection.request("GET", "/" + file)
+            response = connection.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertGreater(len(response.read()), 500)
         connection.request("POST", "/api/documents", body="{}", headers={
             "Content-Type": "application/json", "Origin": "https://example.com"})
         response = connection.getresponse()

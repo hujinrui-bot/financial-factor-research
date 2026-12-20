@@ -294,6 +294,42 @@ class Workbench:
                 ("market", "market.csv"), ("financial", "financial.csv"), ("manifest", "manifest.json"), ("sample_report", "demo_report.md"))}}
         return self._public("datasets", self._save("datasets", record))
 
+    def _checked_dataset(self, dataset):
+        manifest_path, _ = self.download("datasets", dataset["id"], "manifest")
+        if json.loads(manifest_path.read_text(encoding="utf-8")) != dataset["manifest"]:
+            raise ValueError("数据清单与登记时不符，请重新登记")
+        return manifest_path.parent
+
+    def run_forecast(self, payload):
+        from .forecast_study import ARTIFACTS, run_study, verify
+
+        if payload.get("protocol") != "seven-factor-v1":
+            raise ValueError("需要确认七因子五期收益预测协议")
+        dataset = self._load("datasets", payload.get("dataset_id"))
+        if not RUN_LOCK.acquire(blocking=False):
+            raise RuntimeError("已有运行正在计算，请稍后重试")
+        try:
+            record_id = uuid.uuid4().hex
+            folder = self._folder("jobs", record_id)
+            record = dict(id=record_id, kind="forecast", created_at=now(), status="running",
+                          name="收益预测 · " + dataset["name"], dataset_id=dataset["id"],
+                          evidence_mode=dataset["manifest"]["evidence_mode"], files={})
+            self._save("jobs", record)
+            try:
+                output = folder / "forecast"
+                run_study(output, data_dir=self._checked_dataset(dataset))
+                verified = verify(output)
+                result = json.loads((output / "study.json").read_text(encoding="utf-8"))
+                files = {name.split(".")[0]: f"jobs/{record_id}/forecast/{name}"
+                         for name in (*ARTIFACTS, "checksums.json")}
+                record.update(status="completed", result=result, verified=verified, files=files)
+            except Exception as exc:
+                record.update(status="failed", error=str(exc))
+            record["finished_at"] = now()
+            return self._public("jobs", self._save("jobs", record))
+        finally:
+            RUN_LOCK.release()
+
     def run_job(self, payload):
         review = self._load("reviews", payload.get("review_id"))
         dataset = self._load("datasets", payload.get("dataset_id"))
@@ -327,10 +363,7 @@ class Workbench:
                 original_path, _ = self.download("documents", document["id"], "original")
                 if sha256(original_path.read_bytes()) != document["source_sha256"]:
                     raise ValueError("原始文档哈希已变化，请重新登记")
-                manifest_path, _ = self.download("datasets", dataset["id"], "manifest")
-                if json.loads(manifest_path.read_text(encoding="utf-8")) != dataset["manifest"]:
-                    raise ValueError("数据清单与登记时不符，请重新登记")
-                result = run_pipeline(reviewed_path, self._folder("datasets", dataset["id"]), output,
+                result = run_pipeline(reviewed_path, self._checked_dataset(dataset), output,
                                       config=config, extractor="table", policy_explicit=True)
                 provenance = {"original_source_sha256": document["source_sha256"],
                     "original_text_sha256": document["text_sha256"], "original_document_id": document["id"],
@@ -437,6 +470,7 @@ class Handler(BaseHTTPRequestHandler):
                 sample = load_document(WEB_ROOT / "templates/annual.html")
                 self._json(200, sample["statements"])
             elif path in ("/", "/index.html", "/app.js", "/annual.js", "/styles.css", "/research.css",
+                          "/forecast.js", "/forecast.css",
                           "/templates/annual.html", "/templates/market.csv", "/templates/financial.csv", "/templates/report.md"):
                 file = WEB_ROOT / ("index.html" if path == "/" else path.lstrip("/"))
                 mime = {".js": "text/javascript", ".css": "text/css", ".html": "text/html"}.get(file.suffix, mimetypes.guess_type(file.name)[0] or "text/plain")
@@ -465,6 +499,7 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/datasets": self.server.workbench.upload_dataset,
                 "/api/datasets/synthetic": lambda value: self.server.workbench.synthetic_dataset(),
                 "/api/jobs": self.server.workbench.run_job,
+                "/api/forecasts": self.server.workbench.run_forecast,
                 "/api/formula": lambda value: validate_formula(value.get("expression"))}
             action = routes.get(urlsplit(self.path).path)
             if action is None:

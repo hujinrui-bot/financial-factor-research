@@ -1,12 +1,27 @@
-# 金融文档因子抽取与样本外验证
+# 金融文档因子挖掘与多模型收益预测
 
-**研究问题：从财报中读到一个比率，到它成为可重复的金融信号，中间还缺哪些证据？**
+**研究问题：如何把财报和研报里的描述变成可复核的指标？把多个指标交给非线性模型，能否比简单模型更准确地预测未来五期收益？**
 
-[打开互动审阅页](https://hujinrui-bot.github.io/financial-factor-research/) · [下载离线审阅页](https://raw.githubusercontent.com/hujinrui-bot/financial-factor-research/main/docs/index.html) · [运行步骤](docs/实际使用与核查.md) · [核查索引](docs/审阅指南.md)
+[查看训练回放与模型对照](https://hujinrui-bot.github.io/financial-factor-research/#forecast) · [查看财报与研报](https://hujinrui-bot.github.io/financial-factor-research/) · [预测实验报告](examples/forecast/README.md) · [本地运行](docs/实际使用与核查.md) · [核查索引](docs/审阅指南.md)
 
-![由本地财报页面实际录制的年度比率变化](docs/运行回放.gif)
+项目用公开文件检查**信息提取是否准确**，用独立生成的合成面板检查**预测方法能否跨样本复现**。这两类数据没有拼在一起。微软年报和中文研报不是模型训练样本，没有真实证券收益或实盘交易结论。
 
-本项目实现两条相互独立的研究流程。第一条从公司报表抽取年度金额，核对资产负债关系并派生描述性比率。第二条从研报和研究笔记发现假设，经过逐条复核后在独立的行情与财务面板上做时点检验。前者没有真实收益标签，后者示例使用合成数据。不能将两者合并成真实证券收益结果。
+## 预测实验
+
+将四项行情因子和三项财务因子输入双隐藏层多层感知机（MLP，7 → 64 → 32 → 1），对照岭回归、直方图梯度提升树和零收益预测。主实验 20 批，每批训练 3 次 MLP，共 60 组权重。每批先检验原面板后续日期，再将模型与标准化参数冻结，在独立生成的另一个面板上检验。
+
+| 测试样本 | 零收益 RMSE | 岭回归 RMSE | 提升树 RMSE | MLP RMSE | MLP 平均 IC | MLP 正 IC 批数 |
+|---|---:|---:|---:|---:|---:|---:|
+| 时间留出 | 359.16 | 361.07 | 363.17 | 366.01 | −0.0106 | 8/20 |
+| 独立面板 | 369.92 | 370.00 | 371.03 | 374.12 | 0.0225 | 16/20 |
+
+误差以基点计，越小越好；1 基点 = 0.01 个百分点。IC 衡量每日各资产预测值与实际收益的截面相关性。**MLP 没有降低误差。** 时间留出测试中，MLP 相对岭回归的 RMSE 平均高 4.94 个基点，按批配对重采样的 95% 区间为 [3.49, 6.73]。独立面板上 MLP 的平均 IC 转正，但仍低于岭回归的 0.0388。两种测试中平均误差最低的均是零收益基线。
+
+另做[财务输入消融](docs/财务输入消融设计.md)：在相同样本上将三个财务输入固定为零，重新训练 60 次网络。七因子版本仅在 3/20 批时间留出测试中降低 RMSE。生成器没有设定财务指标驱动未来收益，不能据此判定真实财务信息无效。
+
+![真实训练日志回放：第1批，初始化种子11，验证误差最低在第7轮](docs/训练回放.gif)
+
+[训练前固定的协议](docs/收益预测实验设计.md) · [逐批指标](examples/forecast/metrics.csv) · [逐条预测与标签](examples/forecast/predictions.csv.gz) · [全部训练曲线](examples/forecast/study.json) · [权重](examples/forecast/weights.npz) · [对照组归档](examples/forecast_control/)
 
 ## 可以核查什么
 
@@ -16,6 +31,9 @@
 | [中文研报](examples/extraction_benchmark/real_pdf/benchmark.md) | 一份 15 页国债期货研报 | 定位成交持仓比、对冲压力比、投机性多空拥挤度，分别归为交易活跃度、持仓结构、拥挤度。5 项辅助参考中命中 3 项。逐字引文可定位，但公式破碎，保留待确认 |
 | [单批计算](examples/classified_demo/report.md) | 24 个合成资产 × 420 个观察日，10,080 条行情及 240 条财务发布 | 7 个经济候选、4 个诊断样例。合计 1 项通过演示阈值、8 项未通过、1 项待补数据、1 项重复 |
 | [重复实验](examples/robustness/README.md) | 20 个新随机种子，同样的生成规则和 7 个经济候选 | 二十日动量只有 4 批通过原阈值。每批 1,999 次整列置换，7 个候选均未在任何新增批次达到联合置换 p≤0.05 |
+| [联合建模](examples/forecast/README.md) | 20 对全新合成面板，每对各有一个拟合面板和一个独立检验面板 | 75,840 条测试记录；比较预测误差、截面 IC、秩相关与跨批波动，保留所有初始化 |
+
+![两份微软年报的年度比率回放](docs/运行回放.gif)
 
 **为什么保留负结果？** 原始种子 42 的二十日动量测试集方向性 IC 为 0.0901、非年化 ICIR 为 0.4079，有效日期为 79 个。统计阈值通过并不意味着具有稳定预测力：这个候选的单项置换 p 值为 0.061，联合参照为 0.371；换 20 批面板后的平均测试 IC 仅 0.0044。模拟机制本身含收益自相关。上述结果只描述固定模拟机制和探索性检验，不能作为市场收益证据。
 
@@ -34,17 +52,19 @@ python -m venv .venv
 - 新财报：上传有明确年度、金额单位及报表科目的 UTF-8 静态 HTML。表格识别依据为科目组合而非文件名或固定表号。查看同一比率的年度变化和单元格证据。
 - 新研报：上传带文字层的 PDF、Word、Markdown 或文本。表格、标题和段落抽取均为确定性规则。网页不向外部模型发送文件。[抽取评测设计](docs/抽取评测设计.md)
 - 新面板：上传自己的行情和单季度财务 CSV，或生成独立标注的合成面板。手工补写或修改的公式、财报派生规则与原文显式公式分别记录。
+- 新训练：选好面板，在“模型训练”区点击“训练并比较”。这是一套固定的七因子研究协议，独立于人工复核的单因子任务。只用所选面板做时间留出，保留训练曲线和可下载的权重、预测及指标。
 - 审阅页在 `docs/index.html`，断网可打开。生成命令：`python scripts/build_review.py`。下面命令默认在激活独立环境后执行。
 
 ## 研究问题与设计
 
 金融文档里的因子描述经常同时包含公式、参数、阈值和交易规则。即使代码能够运行，也可能因为字段口径错误、引用未来数据或缺少真实来源而无法形成可靠结论。
 
-本项目围绕三个问题组织实现：
+本项目围绕四个问题组织实现：
 
 1. 如何把候选因子与逐字原文证据、标准化公式及生成代码联系起来？
 2. 如何确保财务字段在预测时已经发布，而不是按报告期提前使用？
 3. 如何区分不可计算、数据不足、重复候选、代码失败与统计规则未通过？
+4. 如何区分训练误差降低、验证集选择和未参与拟合的测试表现？
 
 ```mermaid
 flowchart LR
@@ -57,6 +77,10 @@ flowchart LR
     G --> H[全部候选入库]
     H --> I[报告和有效候选包]
     J[发布时点对齐的行情与财务数据] --> E
+    J --> K[七个固定因子与五期标签]
+    K --> L[按日期切分并剔除跨界标签]
+    L --> M[训练集拟合与验证集选参]
+    M --> N[时间留出与独立面板测试]
 ```
 
 ## 命令行复现
@@ -70,6 +94,16 @@ python -m factorlab demo --output runs/demo --seed 42 --days 420 --assets 24
 
 打开 `runs/demo/report.html` 查看本地报告，也可直接阅读 `runs/demo/report.md`。无需启动网页服务。
 
+复核归档不需要重新训练；训练命令须指定一个尚不存在的目录。运行一批时只有单批对照，不能估计批间区间。
+
+```bash
+python -m factorlab.forecast_study --verify examples/forecast
+python -m factorlab.forecast_study --pairs 1 --output runs/quick
+python -m factorlab.forecast_study --pairs 20 --output runs/full
+python -m factorlab.forecast_study --pairs 20 --mask-financial --output runs/control
+python -m factorlab.ablation runs/full runs/control
+```
+
 ```bash
 python -m unittest discover -s tests -v
 python -m factorlab library --db runs/demo/factors.sqlite
@@ -78,7 +112,7 @@ python -m factorlab library --db runs/demo/factors.sqlite --status valid
 
 重复使用相同数据、公式、抽取配置和策略配置时，运行标识相同，数据库执行幂等写入，不会把同一批候选重复累加。每批代码、指标、因子值和来源快照保存到独立的 `artifacts/运行标识/`，新数据批次不会覆盖旧数据库记录指向的文件；输出根目录展示最近一次报告。
 
-## 十个模块如何落地
+## 模块与证据
 
 | 原工作流职责 | 本地实现 | 可复查产物 |
 |---|---|---|
@@ -92,6 +126,8 @@ python -m factorlab library --db runs/demo/factors.sqlite --status valid
 | 有效性判断 | 固定版本策略，同时检查验证与测试集 | 阈值快照、样本量、覆盖率、状态原因 |
 | 因子入库 | SQLite 事务写入 | 全部候选、运行来源和版本 |
 | 结果输出 | 中文报告、图表、结构化包 | HTML、Markdown、JSON、CSV |
+| 多模型预测 | `forecast.py`、`forecast_study.py` | 归一化参数、验证选择、训练曲线、权重、逐条预测、配对区间 |
+| 财务输入消融 | `ablation.py` | 检查两组数据指纹与时间边界，再逐行核对标签和四项行情输入 |
 
 本地后端使用 `local-panel-v1` 契约，`ctx.panel` 是包含全部资产历史的面板；生成代码仅使用当前或历史字段。原 Coze/HiAgent 导出平台使用另一套 `ctx.history` 等接口，两者不会被自动混用。`skills/` 保留代码静态检查、阈值判断、平台提交三个适配脚本；接入外部策略中台仍需按其正式契约适配与联调。
 
@@ -175,7 +211,7 @@ python -m factorlab run --report reports/example.md --data-dir data/example --ou
 python -m factorlab search --query "盈利能力 现金流" --directory data/reports
 ```
 
-模型模式读取环境变量 `FACTOR_MODEL_BASE_URL`、`FACTOR_MODEL_API_KEY`、`FACTOR_MODEL_NAME`，向兼容聊天接口请求结构化因子定义。配置示例见 `.env.example`；本程序不自动加载 `.env`，请用运行环境或终端设置变量。
+文档抽取的外部模型接口与本地训练的 MLP 分属不同任务。抽取接口读取环境变量 `FACTOR_MODEL_BASE_URL`、`FACTOR_MODEL_API_KEY`、`FACTOR_MODEL_NAME`，向兼容聊天接口请求结构化因子定义。本程序不自动加载 `.env`，请用运行环境或终端设置变量。
 
 ```bash
 python -m factorlab run --report data/report.md --data-dir data/example --extractor model --policy policies/research.json --output runs/model
@@ -195,6 +231,8 @@ examples/classified_demo/     已执行的合成数据示例
   result.json               全部候选的状态与证据
   effective_factors.json    当前规则通过包，保留证据模式
   report.md / report.html   可独立阅读的报告
+examples/forecast/          七因子预测主实验与配对差值
+examples/forecast_control/  财务输入遮蔽对照
 .github/workflows/ci.yml     持续集成配置
 ```
 

@@ -124,7 +124,7 @@ def _integer(value, name: str, minimum: int) -> int:
     return int(value)
 
 
-_DEMO_REPORT = """# 合成数据因子研究演示
+DEMO_REPORT = """# 合成数据因子研究演示
 
 > “本报告只使用本地程序生成的合成行情与合成财务数据，不引用任何真实证券行情、真实收益或外部网络资料。”
 
@@ -253,7 +253,7 @@ def generate_dataset(output: Path, seed: int = 42, days: int = 420, assets: int 
     (output / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
-    (output / "demo_report.md").write_text(_DEMO_REPORT, encoding="utf-8", newline="\n")
+    (output / "demo_report.md").write_text(DEMO_REPORT, encoding="utf-8", newline="\n")
     return manifest
 
 
