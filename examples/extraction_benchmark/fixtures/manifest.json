@@ -1,0 +1,37 @@
+{
+  "dataset_type": "in_house_authored_synthetic_prose",
+  "provenance": "in_house_written_explicit_ground_truth",
+  "split_policy": "Declared before implementation: two developer documents and one held_out_format document. The latter is a format regression sample, not an independent or blind external test.",
+  "documents": [
+    {
+      "id": "developer_ordinal",
+      "split": "developer",
+      "path": "developer_ordinal.md",
+      "layout": "ordinal indicator headings",
+      "references": [
+        {"name": "潮汐比", "aliases": [], "page": 1, "quote": "定义：潮汐比为当日流量与库存的比值，用于描述流量压力。", "expression": "flow / stock"},
+        {"name": "库存偏离指标", "aliases": [], "page": 1, "quote": "定义：库存偏离指标描述库存偏离常态的程度，本样本未提供公式。", "expression": null}
+      ]
+    },
+    {
+      "id": "developer_numbered",
+      "split": "developer",
+      "path": "developer_numbered.md",
+      "layout": "decimal numbered noun headings",
+      "references": [
+        {"name": "风险温差因子", "aliases": [], "page": 2, "quote": "定义：风险温差因子衡量相邻观测期价差的变化。", "expression": "spread - lag(spread, 1)"},
+        {"name": "资金回声指标", "aliases": [], "page": 2, "quote": "定义：资金回声指标描述资金变化的持续性，仅给出文字定义。", "expression": null}
+      ]
+    },
+    {
+      "id": "held_out_label",
+      "split": "held_out_format",
+      "path": "held_out_label.md",
+      "layout": "factor-name labels with inline and next-line values",
+      "references": [
+        {"name": "库存斜率因子", "aliases": [], "page": 3, "quote": "定义：库存斜率因子描述七个观察期内的库存变化。", "expression": "delta(inventory, 7)"},
+        {"name": "流量压差", "aliases": [], "page": 3, "quote": "定义：流量压差用于描述流量差异，公式暂缺，需要复核。", "expression": null}
+      ]
+    }
+  ]
+}

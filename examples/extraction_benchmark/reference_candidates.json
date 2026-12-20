@@ -1,0 +1,80 @@
+{
+  "title": "多空拥挤度指标用于国债期货择时——固收量化择时系列之一",
+  "publisher": "中信期货",
+  "publication_date": "2022-12-30",
+  "source_filename": "20221230-中信期货-固收量化择时系列之一：多空拥挤度指标用于国债期货择时.pdf",
+  "source_sha256": "858a10e05cf75d4cf6f6aac94ed331c05248627c1b3276b073b54aa2b531f268",
+  "page_count": 15,
+  "page_numbering": "1-based physical PDF page, not inferred from suggested JSON",
+  "provenance": "code_assisted_reference_requires_human_review",
+  "reference_scope": "Five selected definition candidates verified literally against the local PDF text layer; completeness and semantics require human review.",
+  "suggestion_review": "factor_extraction_result_final.json supplied search leads only. Its joined/shortened quotes are not adopted. The final weighted indicator name is an editorial descriptor supported by the quoted weighting paragraph. PDF uses HS in the hedging prose and HC in its equation; no abbreviation alias or reconstructed expression is asserted.",
+  "references": [
+    {
+      "name": "成交持仓比",
+      "category": "交易活跃度",
+      "category_basis": {"rule_id": "name_keyword", "field": "name", "matched_terms": ["成交持仓比"], "explanation": "名称包含明确关键词；规则分类仍需人工确认。"},
+      "status": "needs_confirmation",
+      "aliases": [],
+      "page": 4,
+      "quote": "指标一：成交持仓比 \n参考了Garcia 等（1986）的做法，该指标定义为每日交易量（Trading Volume, \nTV）和持仓量（Open Interest, OI）的比值：",
+      "expression": null,
+      "expression_note": "The PDF text layer splits the fraction across lines; no executable formula is reconstructed.",
+      "source_sha256": "858a10e05cf75d4cf6f6aac94ed331c05248627c1b3276b073b54aa2b531f268",
+      "provenance": "code_assisted_reference_requires_human_review"
+    },
+    {
+      "name": "对冲压力比",
+      "category": "持仓结构",
+      "category_basis": {"rule_id": "name_keyword", "field": "name", "matched_terms": ["对冲压力"], "explanation": "名称包含明确关键词；规则分类仍需人工确认。"},
+      "status": "needs_confirmation",
+      "aliases": ["对冲压力"],
+      "page": 4,
+      "quote": "指标二：对冲压力比 \n第二个指标则参考了Lucia and Pardo（2010）的做法，该指标定义为每日\n持仓量变化与交易量的比值，作者将其命名为“对冲压力”（Hedge Pressure）指\n标：",
+      "expression": null,
+      "expression_note": "No machine expression is transcribed from the broken fraction.",
+      "source_sha256": "858a10e05cf75d4cf6f6aac94ed331c05248627c1b3276b073b54aa2b531f268",
+      "provenance": "code_assisted_reference_requires_human_review"
+    },
+    {
+      "name": "投机性多空拥挤度",
+      "category": "拥挤度",
+      "category_basis": {"rule_id": "name_keyword", "field": "name", "matched_terms": ["拥挤"], "explanation": "名称包含明确关键词；规则分类仍需人工确认。"},
+      "status": "needs_confirmation",
+      "aliases": ["投机性多空拥挤度指标"],
+      "page": 5,
+      "quote": "我们定义第t 日的投机性多空拥挤度（SC, Speculation Crowdedness）为偏投\n机会员的净持仓与总持仓的比值，具体如下：",
+      "expression": null,
+      "expression_note": "The multiline summation fraction is not converted to executable syntax.",
+      "source_sha256": "858a10e05cf75d4cf6f6aac94ed331c05248627c1b3276b073b54aa2b531f268",
+      "provenance": "code_assisted_reference_requires_human_review"
+    },
+    {
+      "name": "套保性多空拥挤度",
+      "category": "拥挤度",
+      "category_basis": {"rule_id": "name_keyword", "field": "name", "matched_terms": ["拥挤"], "explanation": "名称包含明确关键词；规则分类仍需人工确认。"},
+      "status": "needs_confirmation",
+      "aliases": [],
+      "page": 10,
+      "quote": "基于这一考虑，我们也构造了套保性多空拥挤度（HS,Hedging Crowdedness）\n如下：",
+      "expression": null,
+      "expression_note": "HS/HC notation differs between prose and equation; formula interpretation remains unresolved.",
+      "source_sha256": "858a10e05cf75d4cf6f6aac94ed331c05248627c1b3276b073b54aa2b531f268",
+      "provenance": "code_assisted_reference_requires_human_review"
+    },
+    {
+      "name": "加权多空拥挤度",
+      "category": "拥挤度",
+      "category_basis": {"rule_id": "name_keyword", "field": "name", "matched_terms": ["拥挤"], "explanation": "名称包含明确关键词；规则分类仍需人工确认。"},
+      "status": "needs_confirmation",
+      "aliases": ["最终的多空拥挤度指标"],
+      "name_note": "Editorial candidate label for the explicit weighting construction; not a literal standalone title in the PDF.",
+      "page": 10,
+      "quote": "结合两者对期货合约走势的影响程度大小，我们将投机性多空拥挤度和套保\n性多空拥挤度分别按照0.9 和0.1 的比值进行加权，得到最终的多空拥挤度指标\n如下：",
+      "expression": null,
+      "expression_note": "A displayed equation follows, but this benchmark copies no unlabeled or reconstructed expressions.",
+      "source_sha256": "858a10e05cf75d4cf6f6aac94ed331c05248627c1b3276b073b54aa2b531f268",
+      "provenance": "code_assisted_reference_requires_human_review"
+    }
+  ]
+}

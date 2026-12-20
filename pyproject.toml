@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factor-evidence-lab"
+version = "0.4.0"
+description = "Evidence-tracked financial factor extraction and point-in-time validation"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+factorlab = "factorlab.__main__:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+packages = ["factorlab", "factorlab.web"]
+package-dir = {"factorlab.web" = "web"}
+
+[tool.setuptools.package-data]
+"factorlab.web" = ["*.html", "*.js", "*.css", "templates/*"]

@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "assets": 24,
+    "days": 420,
+    "financial_rows": 240,
+    "market_rows": 10080
+  },
+  "evidence_mode": "synthetic",
+  "mechanism": {
+    "calendar": "Weekdays only, not an exchange holiday calendar; UTC midnight timestamps.",
+    "evidence": "Fully synthetic pipeline validation, never evidence of real investment returns.",
+    "financial": "Positive quarterly levels with independent noise; four pre-start quarters; 30-65 calendar-day release lag.",
+    "market": "Clipped AR(1) log returns with shared AR(1) shock and independent innovations; see demo_report.md."
+  },
+  "schema_version": "1.0",
+  "seed": 42,
+  "sha256": {
+    "financial.csv": "949a36552cc345fc75fbaba73ec80d0d86f3398a1da1766538f9874d811285ac",
+    "market.csv": "1d088fbc6711348ba11040c63c4b681a137244d72e80341c5b1076ac1e589b59"
+  },
+  "units": {
+    "book_equity": "synthetic currency, quarter-end stock",
+    "close": "synthetic currency per unit",
+    "net_income": "synthetic currency, single quarter",
+    "open_interest": "units",
+    "operating_cash_flow": "synthetic currency, single quarter",
+    "revenue": "synthetic currency, single quarter",
+    "total_assets": "synthetic currency, quarter-end stock",
+    "volume": "units per business day"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "dataset_type": "in_house_authored_synthetic_prose",
+  "split": "held_out_format",
+  "split_policy": "Declared before implementation: two developer documents and one held_out_format document. The latter is a format regression sample, not an independent or blind external test.",
+  "document_count": 1,
+  "source_documents": [
+    {
+      "name": "held_out_label.md",
+      "source_type": "md",
+      "source_sha256": "95e4190398814d1a366f6a7c9cf3d5ce7a40d5116b5c0776d8b3f76c9e4168ac",
+      "text_sha256": "95e4190398814d1a366f6a7c9cf3d5ce7a40d5116b5c0776d8b3f76c9e4168ac",
+      "characters": 263,
+      "page_count": null,
+      "warnings": [],
+      "document_id": "held_out_label"
+    }
+  ],
+  "methods": [
+    {
+      "method": "existing_markdown_table_parser",
+      "extraction_mode": "existing_markdown_table_parser",
+      "predicted_count": 0,
+      "reference_count": 2,
+      "matched_count": 0,
+      "evidence_matched_count": 0,
+      "precision": null,
+      "recall": 0.0,
+      "evidence_match_rate": null,
+      "per_document": [
+        {
+          "document_id": "held_out_label",
+          "method": "existing_markdown_table_parser",
+          "extraction_mode": "existing_markdown_table_parser",
+          "predicted_count": 0,
+          "reference_count": 2,
+          "matched_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "evidence_matched_count": 0,
+          "evidence_match_rate": null,
+          "missed_references": [
+            "库存斜率因子",
+            "流量压差"
+          ],
+          "unmatched_extractions": []
+        }
+      ]
+    },
+    {
+      "method": "deterministic_heading_sections",
+      "extraction_mode": "deterministic_heading_sections",
+      "predicted_count": 2,
+      "reference_count": 2,
+      "matched_count": 2,
+      "evidence_matched_count": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "evidence_match_rate": 1.0,
+      "per_document": [
+        {
+          "document_id": "held_out_label",
+          "method": "deterministic_heading_sections",
+          "extraction_mode": "deterministic_heading_sections",
+          "predicted_count": 2,
+          "reference_count": 2,
+          "matched_count": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_matched_count": 2,
+          "evidence_match_rate": 1.0,
+          "missed_references": [],
+          "unmatched_extractions": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "库存斜率因子",
+      "aliases": [],
+      "page": 3,
+      "quote": "定义：库存斜率因子描述七个观察期内的库存变化。",
+      "expression": "delta(inventory, 7)",
+      "source_sha256": "95e4190398814d1a366f6a7c9cf3d5ce7a40d5116b5c0776d8b3f76c9e4168ac",
+      "provenance": "in_house_written_explicit_ground_truth",
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "status": "needs_confirmation",
+      "document_id": "held_out_label"
+    },
+    {
+      "name": "流量压差",
+      "aliases": [],
+      "page": 3,
+      "quote": "定义：流量压差用于描述流量差异，公式暂缺，需要复核。",
+      "expression": null,
+      "source_sha256": "95e4190398814d1a366f6a7c9cf3d5ce7a40d5116b5c0776d8b3f76c9e4168ac",
+      "provenance": "in_house_written_explicit_ground_truth",
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "status": "needs_confirmation",
+      "document_id": "held_out_label"
+    }
+  ],
+  "extractions": [
+    {
+      "name": "库存斜率因子",
+      "expression": "delta(inventory, 7)",
+      "expression_status": "literal_unvalidated",
+      "extraction_mode": "deterministic_heading_sections",
+      "status": "needs_confirmation",
+      "needs_confirmation": true,
+      "source_sha256": "95e4190398814d1a366f6a7c9cf3d5ce7a40d5116b5c0776d8b3f76c9e4168ac",
+      "evidence": {
+        "page": 3,
+        "line": 4,
+        "start": 34,
+        "end": 93,
+        "quote": "因子名称：\n库存斜率因子\n定义：库存斜率因子描述七个观察期内的库存变化。\n公式：delta(inventory, 7)",
+        "truncated": false
+      },
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "document_id": "held_out_label"
+    },
+    {
+      "name": "流量压差",
+      "expression": null,
+      "expression_status": "unavailable_needs_confirmation",
+      "extraction_mode": "deterministic_heading_sections",
+      "status": "needs_confirmation",
+      "needs_confirmation": true,
+      "source_sha256": "95e4190398814d1a366f6a7c9cf3d5ce7a40d5116b5c0776d8b3f76c9e4168ac",
+      "evidence": {
+        "page": 3,
+        "line": 9,
+        "start": 95,
+        "end": 131,
+        "quote": "因子名称：流量压差\n定义：流量压差用于描述流量差异，公式暂缺，需要复核。",
+        "truncated": false
+      },
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "document_id": "held_out_label"
+    }
+  ],
+  "limitations": [
+    "Both methods are deterministic rules; no LLM/API was run and no LLM accuracy is claimed.",
+    "Real PDF scores describe one known document against code-assisted reference candidates requiring human review; reference completeness is unverified.",
+    "Synthetic documents are in-house written format tests with explicit answers, not real research or market results. Developer and held-out-format splits are reported separately.",
+    "Label matching uses normalized names and declared aliases only; evidence_match_rate checks literal text, offsets and page, not semantic correctness or reference-quote equality.",
+    "The PDF text layer is not Markdown table reconstruction. The unchanged table parser may yield no rows; this is an input-format limitation, not evidence of LLM superiority.",
+    "Discovery requires explicit titles and definition cues; prose-only definitions may be missed. Excerpts are capped at 200 characters and never cross pages or subsequent headings.",
+    "Only explicitly labeled, simple literal expressions are copied, never inferred from prose or fragmented PDF equations. Every candidate requires confirmation.",
+    "Categories are name-keyword or explicit category-label rules with recorded basis, not validated financial semantics. Unknown names use other/requires confirmation.",
+    "Document counts, candidate counts and market-record counts are different units. This benchmark provides no 5000-record market dataset and computes no return, IC, Sharpe or financial validity."
+  ],
+  "software": {
+    "python": "3.13.5",
+    "algorithm_version": "deterministic_sections_v1"
+  },
+  "implementation_sha256": "11a58a24078abb925d8f9f700cf880067e4a83304be6d5c1aac008dc82f06143"
+}

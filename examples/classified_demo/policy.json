@@ -1,0 +1,14 @@
+{
+  "horizon": 5,
+  "train_fraction": 0.6,
+  "validation_fraction": 0.2,
+  "minimum_assets": 8,
+  "minimum_dates": 20,
+  "minimum_coverage": 0.6,
+  "minimum_ic": 0.015,
+  "minimum_icir": 0.1,
+  "policy_id": "synthetic-demo-policy",
+  "policy_version": "1.0",
+  "bootstrap_samples": 200,
+  "block_length": 5
+}

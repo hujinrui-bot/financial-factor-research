@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>因子研究台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research.css">
+  <script src="/app.js" defer></script>
+  <script src="/annual.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#annual">因子研究台<span>文档与财务数据</span></a>
+    <nav aria-label="研究流程">
+      <a href="#annual"><span>00</span>财报透视</a>
+      <a href="#documents"><span>01</span>研报与数据</a>
+      <a href="#review"><span>02</span>候选复核</a>
+      <a href="#policy"><span>03</span>验证策略</a>
+      <a href="#results"><span>04</span>运行结果</a>
+    </nav>
+    <div class="history-heading"><h2>运行历史</h2><button id="refresh-history" class="icon" title="刷新历史" aria-label="刷新历史">↻</button></div>
+    <div id="history-list" class="history-list"><p class="muted">暂无运行记录</p></div>
+    <div class="local-state"><i></i>127.0.0.1 · 本机存储</div>
+  </aside>
+  <main>
+    <header class="page-header"><div><p class="eyebrow">财报透视</p><h1 id="case-title">微软 · 合并财务报表</h1></div><span class="badge neutral" id="case-mode">公开年报摘录</span></header>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="annual" hidden>
+      <div class="annual-head"><span id="annual-meta"></span><div id="annual-years" aria-label="财年"></div></div>
+      <div class="annual-grid">
+        <div><div id="annual-rows"></div></div>
+        <div class="annual-chart">
+          <div class="chart-heading"><strong id="ratio-name"></strong><button id="play-years" type="button" title="播放年度变化" aria-label="播放年度变化">▷</button></div>
+          <canvas id="annual-plot" aria-label="所选财务比率的逐年变化"></canvas>
+          <output id="ratio-formula"></output><p id="ratio-location"></p>
+        </div>
+      </div>
+      <div class="annual-footer"><span id="annual-checks"></span><div class="links"><a id="annual-data" download>解析数据 ↓</a><button id="load-annual" type="button">将年报摘录送入复核</button></div></div>
+    </section>
+    <section id="documents" class="section">
+      <div class="section-heading"><h2>研报与数据</h2><span class="muted">01 / 来源登记</span></div>
+      <div class="input-grid">
+        <div class="input-column">
+          <h3>研究文档</h3>
+          <form id="document-form">
+            <label for="report-file">研究报告或年报 <span class="muted">PDF / DOCX / MD / TXT / HTML</span></label>
+            <input id="report-file" type="file" accept=".pdf,.docx,.md,.txt,.html,.htm" required>
+            <div class="action-row"><button id="upload-document" class="primary" type="submit">上传并抽取</button><a href="/templates/report.md" download>研报格式样本 ↓</a></div>
+          </form>
+          <label for="document-select">已登记文档</label><select id="document-select"><option value="">选择研报</option></select>
+          <div id="document-summary" class="summary muted">尚未选择文档</div>
+        </div>
+        <div class="input-column">
+          <h3>研究数据</h3>
+          <form id="dataset-form">
+            <div class="two-fields"><div><label for="market-file">market.csv</label><input id="market-file" type="file" accept=".csv" required></div><div><label for="financial-file">financial.csv</label><input id="financial-file" type="file" accept=".csv" required></div></div>
+            <details id="schema-details"><summary>字段契约与单位声明</summary>
+              <p class="schema"><b>market.csv</b><br>date, asset, close, volume, open_interest</p>
+              <p class="schema"><b>financial.csv</b><br>asset, period_end, published_at, revenue, net_income, total_assets, book_equity, operating_cash_flow</p>
+              <div class="two-fields"><div><label for="currency-unit">币种 / 货币单位</label><input id="currency-unit" placeholder="例如 CNY 元" required></div><div><label for="quantity-unit">数量单位</label><input id="quantity-unit" placeholder="例如 股 / 手 / 合约" required></div></div>
+              <label for="financial-basis">财务流量口径</label><select id="financial-basis"><option value="single quarter, not annualized">单季度、非年化</option></select>
+              <p class="muted">时间按 UTC 解释。财务数据按 published_at 对齐；close 必须为正，资产日期组合不可重复。</p>
+              <div class="links"><a href="/templates/market.csv" download>行情模板 ↓</a><a href="/templates/financial.csv" download>财务模板 ↓</a></div>
+            </details>
+            <div class="action-row"><button id="upload-dataset" type="submit" class="primary">上传并校验数据</button></div>
+          </form>
+          <div class="dataset-choice"><label for="dataset-select">本次数据集</label><select id="dataset-select"><option value="">选择数据集</option></select></div>
+          <div id="dataset-summary" class="summary muted">尚未选择数据集</div>
+          <div class="synthetic-row"><span class="muted">合成数据 · 仅流程验证</span><button id="synthetic-dataset" type="button">生成合成数据</button></div>
+        </div>
+      </div>
+    </section>
+    <section id="review" class="section">
+      <div class="section-heading"><h2>候选复核 <span id="candidate-count" class="count">0</span></h2><button id="add-candidate" type="button" disabled>＋ 人工候选</button></div>
+      <div class="table-scroll"><table class="candidate-table"><thead><tr><th>名称</th><th>公式表达式</th><th>方向</th><th>经济分类</th><th>证据</th><th>已核对</th></tr></thead><tbody id="candidate-body"><tr><td colspan="6" class="empty">等待研报抽取</td></tr></tbody></table></div>
+      <div id="evidence-inspector" class="inspector" hidden>
+        <div class="section-heading"><h3 id="evidence-title">来源证据</h3><span id="evidence-location" class="muted"></span></div>
+        <div class="inspector-grid"><div><p id="classification-basis" class="muted"></p><blockquote id="evidence-quote"></blockquote><label for="manual-quote" id="manual-quote-label" hidden>原文逐字引文</label><textarea id="manual-quote" rows="3" hidden></textarea><div id="formula-feedback" class="formula-feedback"></div></div>
+        <div><label for="candidate-logic">经济逻辑 / 人工假设</label><textarea id="candidate-logic" rows="4"></textarea><div class="action-row"><button id="validate-formula" type="button">校验公式</button><button id="remove-candidate" type="button" class="danger-text">移除此候选</button></div></div></div>
+      </div>
+      <details id="source-details" hidden><summary>完整转换正文</summary><pre id="source-text" class="source-text"></pre></details>
+      <div class="review-actions"><div class="reviewer-field"><label for="reviewer">复核人</label><input id="reviewer" autocomplete="name" placeholder="姓名或研究代号"></div><label class="checkbox-label"><input id="review-confirm" type="checkbox">确认所选公式、方向与证据口径</label><button id="confirm-review" class="primary" type="button" disabled>保存人工复核稿</button></div>
+      <div id="review-summary" class="summary muted">尚未保存复核稿</div>
+    </section>
+    <section id="policy" class="section">
+      <div class="section-heading"><h2>验证策略</h2><span class="muted">03 / 运行前确定</span></div>
+      <form id="run-form">
+        <div class="policy-grid">
+          <div><label for="policy-id">策略 ID</label><input id="policy-id" placeholder="例如 analyst-policy-2026" required></div>
+          <div><label for="policy-version">版本</label><input id="policy-version" value="1.0" required></div>
+          <div><label for="horizon">预测期（观察日）</label><input id="horizon" type="number" min="1" max="63" value="5" required></div>
+          <div><label for="minimum-ic">最低方向性 IC</label><input id="minimum-ic" type="number" min="0" max="1" step="0.001" value="0.015" required></div>
+          <div><label for="minimum-icir">最低 ICIR（非年化）</label><input id="minimum-icir" type="number" min="0" step="0.01" value="0.10" required></div>
+          <div><label for="minimum-coverage">最低覆盖率</label><input id="minimum-coverage" type="number" min="0" max="1" step="0.05" value="0.6" required></div>
+          <div><label for="minimum-assets">每日至少资产数</label><input id="minimum-assets" type="number" min="3" value="8" required></div>
+          <div><label for="minimum-dates">每段至少有效日期</label><input id="minimum-dates" type="number" min="1" value="20" required></div>
+        </div>
+        <details><summary>时间切分与区间估计</summary><div class="policy-grid advanced-grid"><div><label for="train-fraction">训练集比例</label><input id="train-fraction" type="number" min="0.01" max="0.98" step="0.01" value="0.6"></div><div><label for="validation-fraction">验证集比例</label><input id="validation-fraction" type="number" min="0.01" max="0.98" step="0.01" value="0.2"></div><div><label for="bootstrap-samples">自助抽样次数</label><input id="bootstrap-samples" type="number" min="10" max="10000" value="200"></div><div><label for="block-length">区块长度</label><input id="block-length" type="number" min="1" max="252" value="5"></div></div></details>
+        <div class="run-actions"><label class="checkbox-label"><input id="policy-confirm" type="checkbox" required>本次策略已在运行前确定</label><button id="run-button" class="primary" type="submit" disabled>运行研究</button></div>
+      </form>
+    </section>
+    <section id="results" class="section results-section">
+      <div class="section-heading"><h2>运行结果</h2><span id="job-status" class="badge neutral">未运行</span></div>
+      <div id="result-content" class="empty">暂无研究结果</div>
+    </section>
+    <footer>因子分类不代表统计有效。用户数据来源尚未独立核实；合成数据不构成投资证据。</footer>
+  </main>
+</body>
+</html>

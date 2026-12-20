@@ -1,0 +1,310 @@
+{
+  "dataset_type": "in_house_authored_synthetic_prose",
+  "split": "developer",
+  "split_policy": "Declared before implementation: two developer documents and one held_out_format document. The latter is a format regression sample, not an independent or blind external test.",
+  "document_count": 2,
+  "source_documents": [
+    {
+      "name": "developer_ordinal.md",
+      "source_type": "md",
+      "source_sha256": "1f3eed7a24ab4375a4e26ca1ab5e5172da88a2871e7e3c3c297275801a1f1636",
+      "text_sha256": "1f3eed7a24ab4375a4e26ca1ab5e5172da88a2871e7e3c3c297275801a1f1636",
+      "characters": 255,
+      "page_count": null,
+      "warnings": [],
+      "document_id": "developer_ordinal"
+    },
+    {
+      "name": "developer_numbered.md",
+      "source_type": "md",
+      "source_sha256": "6272540046ab414a3e95ab15e035177554d1af0943b20e52a49ddc66e39f2d84",
+      "text_sha256": "6272540046ab414a3e95ab15e035177554d1af0943b20e52a49ddc66e39f2d84",
+      "characters": 234,
+      "page_count": null,
+      "warnings": [],
+      "document_id": "developer_numbered"
+    }
+  ],
+  "methods": [
+    {
+      "method": "existing_markdown_table_parser",
+      "extraction_mode": "existing_markdown_table_parser",
+      "predicted_count": 0,
+      "reference_count": 4,
+      "matched_count": 0,
+      "evidence_matched_count": 0,
+      "precision": null,
+      "recall": 0.0,
+      "evidence_match_rate": null,
+      "per_document": [
+        {
+          "document_id": "developer_ordinal",
+          "method": "existing_markdown_table_parser",
+          "extraction_mode": "existing_markdown_table_parser",
+          "predicted_count": 0,
+          "reference_count": 2,
+          "matched_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "evidence_matched_count": 0,
+          "evidence_match_rate": null,
+          "missed_references": [
+            "潮汐比",
+            "库存偏离指标"
+          ],
+          "unmatched_extractions": []
+        },
+        {
+          "document_id": "developer_numbered",
+          "method": "existing_markdown_table_parser",
+          "extraction_mode": "existing_markdown_table_parser",
+          "predicted_count": 0,
+          "reference_count": 2,
+          "matched_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "evidence_matched_count": 0,
+          "evidence_match_rate": null,
+          "missed_references": [
+            "风险温差因子",
+            "资金回声指标"
+          ],
+          "unmatched_extractions": []
+        }
+      ]
+    },
+    {
+      "method": "deterministic_heading_sections",
+      "extraction_mode": "deterministic_heading_sections",
+      "predicted_count": 4,
+      "reference_count": 4,
+      "matched_count": 4,
+      "evidence_matched_count": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "evidence_match_rate": 1.0,
+      "per_document": [
+        {
+          "document_id": "developer_ordinal",
+          "method": "deterministic_heading_sections",
+          "extraction_mode": "deterministic_heading_sections",
+          "predicted_count": 2,
+          "reference_count": 2,
+          "matched_count": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_matched_count": 2,
+          "evidence_match_rate": 1.0,
+          "missed_references": [],
+          "unmatched_extractions": []
+        },
+        {
+          "document_id": "developer_numbered",
+          "method": "deterministic_heading_sections",
+          "extraction_mode": "deterministic_heading_sections",
+          "predicted_count": 2,
+          "reference_count": 2,
+          "matched_count": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_matched_count": 2,
+          "evidence_match_rate": 1.0,
+          "missed_references": [],
+          "unmatched_extractions": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "潮汐比",
+      "aliases": [],
+      "page": 1,
+      "quote": "定义：潮汐比为当日流量与库存的比值，用于描述流量压力。",
+      "expression": "flow / stock",
+      "source_sha256": "1f3eed7a24ab4375a4e26ca1ab5e5172da88a2871e7e3c3c297275801a1f1636",
+      "provenance": "in_house_written_explicit_ground_truth",
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "status": "needs_confirmation",
+      "document_id": "developer_ordinal"
+    },
+    {
+      "name": "库存偏离指标",
+      "aliases": [],
+      "page": 1,
+      "quote": "定义：库存偏离指标描述库存偏离常态的程度，本样本未提供公式。",
+      "expression": null,
+      "source_sha256": "1f3eed7a24ab4375a4e26ca1ab5e5172da88a2871e7e3c3c297275801a1f1636",
+      "provenance": "in_house_written_explicit_ground_truth",
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "status": "needs_confirmation",
+      "document_id": "developer_ordinal"
+    },
+    {
+      "name": "风险温差因子",
+      "aliases": [],
+      "page": 2,
+      "quote": "定义：风险温差因子衡量相邻观测期价差的变化。",
+      "expression": "spread - lag(spread, 1)",
+      "source_sha256": "6272540046ab414a3e95ab15e035177554d1af0943b20e52a49ddc66e39f2d84",
+      "provenance": "in_house_written_explicit_ground_truth",
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "status": "needs_confirmation",
+      "document_id": "developer_numbered"
+    },
+    {
+      "name": "资金回声指标",
+      "aliases": [],
+      "page": 2,
+      "quote": "定义：资金回声指标描述资金变化的持续性，仅给出文字定义。",
+      "expression": null,
+      "source_sha256": "6272540046ab414a3e95ab15e035177554d1af0943b20e52a49ddc66e39f2d84",
+      "provenance": "in_house_written_explicit_ground_truth",
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "status": "needs_confirmation",
+      "document_id": "developer_numbered"
+    }
+  ],
+  "extractions": [
+    {
+      "name": "潮汐比",
+      "expression": "flow / stock",
+      "expression_status": "literal_unvalidated",
+      "extraction_mode": "deterministic_heading_sections",
+      "status": "needs_confirmation",
+      "needs_confirmation": true,
+      "source_sha256": "1f3eed7a24ab4375a4e26ca1ab5e5172da88a2871e7e3c3c297275801a1f1636",
+      "evidence": {
+        "page": 1,
+        "line": 4,
+        "start": 31,
+        "end": 82,
+        "quote": "指标一：潮汐比\n定义：潮汐比为当日流量与库存的比值，用于描述流量压力。\n公式：flow / stock",
+        "truncated": false
+      },
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "document_id": "developer_ordinal"
+    },
+    {
+      "name": "库存偏离指标",
+      "expression": null,
+      "expression_status": "unavailable_needs_confirmation",
+      "extraction_mode": "deterministic_heading_sections",
+      "status": "needs_confirmation",
+      "needs_confirmation": true,
+      "source_sha256": "1f3eed7a24ab4375a4e26ca1ab5e5172da88a2871e7e3c3c297275801a1f1636",
+      "evidence": {
+        "page": 1,
+        "line": 8,
+        "start": 84,
+        "end": 125,
+        "quote": "指标二：库存偏离指标\n定义：库存偏离指标描述库存偏离常态的程度，本样本未提供公式。",
+        "truncated": false
+      },
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "document_id": "developer_ordinal"
+    },
+    {
+      "name": "风险温差因子",
+      "expression": "spread - lag(spread, 1)",
+      "expression_status": "literal_unvalidated",
+      "extraction_mode": "deterministic_heading_sections",
+      "status": "needs_confirmation",
+      "needs_confirmation": true,
+      "source_sha256": "6272540046ab414a3e95ab15e035177554d1af0943b20e52a49ddc66e39f2d84",
+      "evidence": {
+        "page": 2,
+        "line": 4,
+        "start": 30,
+        "end": 89,
+        "quote": "1. 风险温差因子\n定义：风险温差因子衡量相邻观测期价差的变化。\n公式：spread - lag(spread, 1)",
+        "truncated": false
+      },
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "document_id": "developer_numbered"
+    },
+    {
+      "name": "资金回声指标",
+      "expression": null,
+      "expression_status": "unavailable_needs_confirmation",
+      "extraction_mode": "deterministic_heading_sections",
+      "status": "needs_confirmation",
+      "needs_confirmation": true,
+      "source_sha256": "6272540046ab414a3e95ab15e035177554d1af0943b20e52a49ddc66e39f2d84",
+      "evidence": {
+        "page": 2,
+        "line": 8,
+        "start": 91,
+        "end": 129,
+        "quote": "2. 资金回声指标\n定义：资金回声指标描述资金变化的持续性，仅给出文字定义。",
+        "truncated": false
+      },
+      "category": "其他/待确认",
+      "category_basis": {
+        "rule_id": "unclassified",
+        "field": null,
+        "matched_terms": [],
+        "explanation": "名称未命中规则且正文没有明确类别标签，不补充推断。"
+      },
+      "document_id": "developer_numbered"
+    }
+  ],
+  "limitations": [
+    "Both methods are deterministic rules; no LLM/API was run and no LLM accuracy is claimed.",
+    "Real PDF scores describe one known document against code-assisted reference candidates requiring human review; reference completeness is unverified.",
+    "Synthetic documents are in-house written format tests with explicit answers, not real research or market results. Developer and held-out-format splits are reported separately.",
+    "Label matching uses normalized names and declared aliases only; evidence_match_rate checks literal text, offsets and page, not semantic correctness or reference-quote equality.",
+    "The PDF text layer is not Markdown table reconstruction. The unchanged table parser may yield no rows; this is an input-format limitation, not evidence of LLM superiority.",
+    "Discovery requires explicit titles and definition cues; prose-only definitions may be missed. Excerpts are capped at 200 characters and never cross pages or subsequent headings.",
+    "Only explicitly labeled, simple literal expressions are copied, never inferred from prose or fragmented PDF equations. Every candidate requires confirmation.",
+    "Categories are name-keyword or explicit category-label rules with recorded basis, not validated financial semantics. Unknown names use other/requires confirmation.",
+    "Document counts, candidate counts and market-record counts are different units. This benchmark provides no 5000-record market dataset and computes no return, IC, Sharpe or financial validity."
+  ],
+  "software": {
+    "python": "3.13.5",
+    "algorithm_version": "deterministic_sections_v1"
+  },
+  "implementation_sha256": "11a58a24078abb925d8f9f700cf880067e4a83304be6d5c1aac008dc82f06143"
+}

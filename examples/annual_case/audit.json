@@ -1,0 +1,2180 @@
+{
+  "company": "微软",
+  "currency": "USD",
+  "unit": "百万美元",
+  "fiscal_end": "06-30",
+  "sources": [
+    {
+      "year": 2024,
+      "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+      "sha256": "2b49e38b25f3bea8634b603ad5db64ba0803f27e27f93cc406884e6990974065",
+      "statements": {
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "unit": "数量级：millions",
+        "facts": [
+          {
+            "year": 2024,
+            "field": "revenue",
+            "label": "Total revenue",
+            "value": 245122,
+            "unit": "数量级：millions",
+            "table": 17,
+            "row": 6,
+            "column": 2,
+            "raw": "245,122"
+          },
+          {
+            "year": 2023,
+            "field": "revenue",
+            "label": "Total revenue",
+            "value": 211915,
+            "unit": "数量级：millions",
+            "table": 17,
+            "row": 6,
+            "column": 4,
+            "raw": "211,915"
+          },
+          {
+            "year": 2022,
+            "field": "revenue",
+            "label": "Total revenue",
+            "value": 198270,
+            "unit": "数量级：millions",
+            "table": 17,
+            "row": 6,
+            "column": 6,
+            "raw": "198,270"
+          },
+          {
+            "year": 2024,
+            "field": "net_income",
+            "label": "Net income",
+            "value": 88136,
+            "unit": "数量级：millions",
+            "table": 17,
+            "row": 19,
+            "column": 2,
+            "raw": "$ 88,136"
+          },
+          {
+            "year": 2023,
+            "field": "net_income",
+            "label": "Net income",
+            "value": 72361,
+            "unit": "数量级：millions",
+            "table": 17,
+            "row": 19,
+            "column": 4,
+            "raw": "$ 72,361"
+          },
+          {
+            "year": 2022,
+            "field": "net_income",
+            "label": "Net income",
+            "value": 72738,
+            "unit": "数量级：millions",
+            "table": 17,
+            "row": 19,
+            "column": 6,
+            "raw": "$ 72,738"
+          },
+          {
+            "year": 2024,
+            "field": "total_assets",
+            "label": "Total assets",
+            "value": 512163,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 18,
+            "column": 2,
+            "raw": "$ 512,163"
+          },
+          {
+            "year": 2023,
+            "field": "total_assets",
+            "label": "Total assets",
+            "value": 411976,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 18,
+            "column": 4,
+            "raw": "$ 411,976"
+          },
+          {
+            "year": 2024,
+            "field": "liabilities",
+            "label": "Total liabilities",
+            "value": 243686,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 35,
+            "column": 2,
+            "raw": "243,686"
+          },
+          {
+            "year": 2023,
+            "field": "liabilities",
+            "label": "Total liabilities",
+            "value": 205753,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 35,
+            "column": 4,
+            "raw": "205,753"
+          },
+          {
+            "year": 2024,
+            "field": "book_equity",
+            "label": "Total stockholders' equity",
+            "value": 268477,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 41,
+            "column": 2,
+            "raw": "268,477"
+          },
+          {
+            "year": 2023,
+            "field": "book_equity",
+            "label": "Total stockholders' equity",
+            "value": 206223,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 41,
+            "column": 4,
+            "raw": "206,223"
+          },
+          {
+            "year": 2024,
+            "field": "operating_cash_flow",
+            "label": "Net cash from operations",
+            "value": 118548,
+            "unit": "数量级：millions",
+            "table": 20,
+            "row": 20,
+            "column": 2,
+            "raw": "118,548"
+          },
+          {
+            "year": 2023,
+            "field": "operating_cash_flow",
+            "label": "Net cash from operations",
+            "value": 87582,
+            "unit": "数量级：millions",
+            "table": 20,
+            "row": 20,
+            "column": 4,
+            "raw": "87,582"
+          },
+          {
+            "year": 2022,
+            "field": "operating_cash_flow",
+            "label": "Net cash from operations",
+            "value": 89035,
+            "unit": "数量级：millions",
+            "table": 20,
+            "row": 20,
+            "column": 6,
+            "raw": "89,035"
+          }
+        ],
+        "checks": {
+          "2024": {
+            "balance": "matched"
+          },
+          "2023": {
+            "balance": "matched"
+          },
+          "2022": {
+            "balance": "missing_inputs"
+          }
+        },
+        "tables_used": [
+          17,
+          19,
+          20
+        ],
+        "ratios": [
+          {
+            "name": "销售净利率",
+            "expression": "net_income/revenue",
+            "logic": "每单位收入转化的净利润",
+            "direction": 0,
+            "annual_values": {
+              "2024": 0.35955972944084985,
+              "2023": 0.3414623787839464,
+              "2022": 0.3668633681343622
+            },
+            "unavailable": {},
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2024,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 245122,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 6,
+                "column": 2,
+                "raw": "245,122"
+              },
+              {
+                "year": 2023,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 211915,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 6,
+                "column": 4,
+                "raw": "211,915"
+              },
+              {
+                "year": 2022,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 198270,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 6,
+                "column": 6,
+                "raw": "198,270"
+              },
+              {
+                "year": 2024,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 88136,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 2,
+                "raw": "$ 88,136"
+              },
+              {
+                "year": 2023,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72361,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 4,
+                "raw": "$ 72,361"
+              },
+              {
+                "year": 2022,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72738,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 6,
+                "raw": "$ 72,738"
+              }
+            ],
+            "category": "盈利能力",
+            "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表17 行6 列2 | 2024 | Total revenue | 245,122",
+              "line": 1,
+              "page": null
+            }
+          },
+          {
+            "name": "期末资产净利率",
+            "expression": "net_income/total_assets",
+            "logic": "当期利润与期末资产之比，分母不是平均资产",
+            "direction": 0,
+            "annual_values": {
+              "2024": 0.17208583985957596,
+              "2023": 0.175643726819038,
+              "2022": null
+            },
+            "unavailable": {
+              "2022": "缺少科目"
+            },
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2024,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 88136,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 2,
+                "raw": "$ 88,136"
+              },
+              {
+                "year": 2023,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72361,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 4,
+                "raw": "$ 72,361"
+              },
+              {
+                "year": 2022,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72738,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 6,
+                "raw": "$ 72,738"
+              },
+              {
+                "year": 2024,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 512163,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 18,
+                "column": 2,
+                "raw": "$ 512,163"
+              },
+              {
+                "year": 2023,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 411976,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 18,
+                "column": 4,
+                "raw": "$ 411,976"
+              }
+            ],
+            "category": "盈利能力",
+            "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表17 行19 列2 | 2024 | Net income | $ 88,136",
+              "line": 4,
+              "page": null
+            }
+          },
+          {
+            "name": "经营现金净利比",
+            "expression": "operating_cash_flow/net_income",
+            "logic": "利润的经营现金支持程度；亏损时需另行解读",
+            "direction": 0,
+            "annual_values": {
+              "2024": 1.345057638195516,
+              "2023": 1.2103481156976825,
+              "2022": 1.224050702521378
+            },
+            "unavailable": {},
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2024,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 88136,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 2,
+                "raw": "$ 88,136"
+              },
+              {
+                "year": 2023,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72361,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 4,
+                "raw": "$ 72,361"
+              },
+              {
+                "year": 2022,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72738,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 19,
+                "column": 6,
+                "raw": "$ 72,738"
+              },
+              {
+                "year": 2024,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 118548,
+                "unit": "数量级：millions",
+                "table": 20,
+                "row": 20,
+                "column": 2,
+                "raw": "118,548"
+              },
+              {
+                "year": 2023,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 87582,
+                "unit": "数量级：millions",
+                "table": 20,
+                "row": 20,
+                "column": 4,
+                "raw": "87,582"
+              },
+              {
+                "year": 2022,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 89035,
+                "unit": "数量级：millions",
+                "table": 20,
+                "row": 20,
+                "column": 6,
+                "raw": "89,035"
+              }
+            ],
+            "category": "现金流质量",
+            "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表17 行19 列2 | 2024 | Net income | $ 88,136",
+              "line": 4,
+              "page": null
+            }
+          },
+          {
+            "name": "经营现金收入比",
+            "expression": "operating_cash_flow/revenue",
+            "logic": "每单位收入对应的经营现金净流量",
+            "direction": 0,
+            "annual_values": {
+              "2024": 0.48362856047192826,
+              "2023": 0.4132883467427978,
+              "2022": 0.44905936349422504
+            },
+            "unavailable": {},
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2024,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 245122,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 6,
+                "column": 2,
+                "raw": "245,122"
+              },
+              {
+                "year": 2023,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 211915,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 6,
+                "column": 4,
+                "raw": "211,915"
+              },
+              {
+                "year": 2022,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 198270,
+                "unit": "数量级：millions",
+                "table": 17,
+                "row": 6,
+                "column": 6,
+                "raw": "198,270"
+              },
+              {
+                "year": 2024,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 118548,
+                "unit": "数量级：millions",
+                "table": 20,
+                "row": 20,
+                "column": 2,
+                "raw": "118,548"
+              },
+              {
+                "year": 2023,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 87582,
+                "unit": "数量级：millions",
+                "table": 20,
+                "row": 20,
+                "column": 4,
+                "raw": "87,582"
+              },
+              {
+                "year": 2022,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 89035,
+                "unit": "数量级：millions",
+                "table": 20,
+                "row": 20,
+                "column": 6,
+                "raw": "89,035"
+              }
+            ],
+            "category": "现金流质量",
+            "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表17 行6 列2 | 2024 | Total revenue | 245,122",
+              "line": 1,
+              "page": null
+            }
+          },
+          {
+            "name": "权益资产比",
+            "expression": "book_equity/total_assets",
+            "logic": "期末资产中账面权益所占比例",
+            "direction": 0,
+            "annual_values": {
+              "2024": 0.524202255922431,
+              "2023": 0.500570421577956,
+              "2022": null
+            },
+            "unavailable": {
+              "2022": "缺少科目"
+            },
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2024,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 512163,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 18,
+                "column": 2,
+                "raw": "$ 512,163"
+              },
+              {
+                "year": 2023,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 411976,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 18,
+                "column": 4,
+                "raw": "$ 411,976"
+              },
+              {
+                "year": 2024,
+                "field": "book_equity",
+                "label": "Total stockholders' equity",
+                "value": 268477,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 41,
+                "column": 2,
+                "raw": "268,477"
+              },
+              {
+                "year": 2023,
+                "field": "book_equity",
+                "label": "Total stockholders' equity",
+                "value": 206223,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 41,
+                "column": 4,
+                "raw": "206,223"
+              }
+            ],
+            "category": "资本结构",
+            "category_basis": "公式使用账面权益，考察权益与资产结构",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表19 行18 列2 | 2024 | Total assets | $ 512,163",
+              "line": 7,
+              "page": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "url": "https://www.microsoft.com/investor/reports/ar25/index.html",
+      "sha256": "564154a15ac28c0f7f72f304ae26b74c29cfca9f3eafe8d59595776769d621ca",
+      "statements": {
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "unit": "数量级：millions",
+        "facts": [
+          {
+            "year": 2025,
+            "field": "revenue",
+            "label": "Total revenue",
+            "value": 281724,
+            "unit": "数量级：millions",
+            "table": 16,
+            "row": 6,
+            "column": 2,
+            "raw": "281,724"
+          },
+          {
+            "year": 2024,
+            "field": "revenue",
+            "label": "Total revenue",
+            "value": 245122,
+            "unit": "数量级：millions",
+            "table": 16,
+            "row": 6,
+            "column": 4,
+            "raw": "245,122"
+          },
+          {
+            "year": 2023,
+            "field": "revenue",
+            "label": "Total revenue",
+            "value": 211915,
+            "unit": "数量级：millions",
+            "table": 16,
+            "row": 6,
+            "column": 6,
+            "raw": "211,915"
+          },
+          {
+            "year": 2025,
+            "field": "net_income",
+            "label": "Net income",
+            "value": 101832,
+            "unit": "数量级：millions",
+            "table": 16,
+            "row": 19,
+            "column": 2,
+            "raw": "$ 101,832"
+          },
+          {
+            "year": 2024,
+            "field": "net_income",
+            "label": "Net income",
+            "value": 88136,
+            "unit": "数量级：millions",
+            "table": 16,
+            "row": 19,
+            "column": 4,
+            "raw": "$ 88,136"
+          },
+          {
+            "year": 2023,
+            "field": "net_income",
+            "label": "Net income",
+            "value": 72361,
+            "unit": "数量级：millions",
+            "table": 16,
+            "row": 19,
+            "column": 6,
+            "raw": "$ 72,361"
+          },
+          {
+            "year": 2025,
+            "field": "total_assets",
+            "label": "Total assets",
+            "value": 619003,
+            "unit": "数量级：millions",
+            "table": 18,
+            "row": 18,
+            "column": 2,
+            "raw": "$ 619,003"
+          },
+          {
+            "year": 2024,
+            "field": "total_assets",
+            "label": "Total assets",
+            "value": 512163,
+            "unit": "数量级：millions",
+            "table": 18,
+            "row": 18,
+            "column": 4,
+            "raw": "$ 512,163"
+          },
+          {
+            "year": 2025,
+            "field": "liabilities",
+            "label": "Total liabilities",
+            "value": 275524,
+            "unit": "数量级：millions",
+            "table": 18,
+            "row": 35,
+            "column": 2,
+            "raw": "275,524"
+          },
+          {
+            "year": 2024,
+            "field": "liabilities",
+            "label": "Total liabilities",
+            "value": 243686,
+            "unit": "数量级：millions",
+            "table": 18,
+            "row": 35,
+            "column": 4,
+            "raw": "243,686"
+          },
+          {
+            "year": 2025,
+            "field": "book_equity",
+            "label": "Total stockholders' equity",
+            "value": 343479,
+            "unit": "数量级：millions",
+            "table": 18,
+            "row": 41,
+            "column": 2,
+            "raw": "343,479"
+          },
+          {
+            "year": 2024,
+            "field": "book_equity",
+            "label": "Total stockholders' equity",
+            "value": 268477,
+            "unit": "数量级：millions",
+            "table": 18,
+            "row": 41,
+            "column": 4,
+            "raw": "268,477"
+          },
+          {
+            "year": 2025,
+            "field": "operating_cash_flow",
+            "label": "Net cash from operations",
+            "value": 136162,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 20,
+            "column": 2,
+            "raw": "136,162"
+          },
+          {
+            "year": 2024,
+            "field": "operating_cash_flow",
+            "label": "Net cash from operations",
+            "value": 118548,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 20,
+            "column": 4,
+            "raw": "118,548"
+          },
+          {
+            "year": 2023,
+            "field": "operating_cash_flow",
+            "label": "Net cash from operations",
+            "value": 87582,
+            "unit": "数量级：millions",
+            "table": 19,
+            "row": 20,
+            "column": 6,
+            "raw": "87,582"
+          }
+        ],
+        "checks": {
+          "2025": {
+            "balance": "matched"
+          },
+          "2024": {
+            "balance": "matched"
+          },
+          "2023": {
+            "balance": "missing_inputs"
+          }
+        },
+        "tables_used": [
+          16,
+          18,
+          19
+        ],
+        "ratios": [
+          {
+            "name": "销售净利率",
+            "expression": "net_income/revenue",
+            "logic": "每单位收入转化的净利润",
+            "direction": 0,
+            "annual_values": {
+              "2025": 0.3614601524896707,
+              "2024": 0.35955972944084985,
+              "2023": 0.3414623787839464
+            },
+            "unavailable": {},
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2025,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 281724,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 6,
+                "column": 2,
+                "raw": "281,724"
+              },
+              {
+                "year": 2024,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 245122,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 6,
+                "column": 4,
+                "raw": "245,122"
+              },
+              {
+                "year": 2023,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 211915,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 6,
+                "column": 6,
+                "raw": "211,915"
+              },
+              {
+                "year": 2025,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 101832,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 2,
+                "raw": "$ 101,832"
+              },
+              {
+                "year": 2024,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 88136,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 4,
+                "raw": "$ 88,136"
+              },
+              {
+                "year": 2023,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72361,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 6,
+                "raw": "$ 72,361"
+              }
+            ],
+            "category": "盈利能力",
+            "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表16 行6 列2 | 2025 | Total revenue | 281,724",
+              "line": 1,
+              "page": null
+            }
+          },
+          {
+            "name": "期末资产净利率",
+            "expression": "net_income/total_assets",
+            "logic": "当期利润与期末资产之比，分母不是平均资产",
+            "direction": 0,
+            "annual_values": {
+              "2025": 0.16450970350709124,
+              "2024": 0.17208583985957596,
+              "2023": null
+            },
+            "unavailable": {
+              "2023": "缺少科目"
+            },
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2025,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 101832,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 2,
+                "raw": "$ 101,832"
+              },
+              {
+                "year": 2024,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 88136,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 4,
+                "raw": "$ 88,136"
+              },
+              {
+                "year": 2023,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72361,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 6,
+                "raw": "$ 72,361"
+              },
+              {
+                "year": 2025,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 619003,
+                "unit": "数量级：millions",
+                "table": 18,
+                "row": 18,
+                "column": 2,
+                "raw": "$ 619,003"
+              },
+              {
+                "year": 2024,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 512163,
+                "unit": "数量级：millions",
+                "table": 18,
+                "row": 18,
+                "column": 4,
+                "raw": "$ 512,163"
+              }
+            ],
+            "category": "盈利能力",
+            "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表16 行19 列2 | 2025 | Net income | $ 101,832",
+              "line": 4,
+              "page": null
+            }
+          },
+          {
+            "name": "经营现金净利比",
+            "expression": "operating_cash_flow/net_income",
+            "logic": "利润的经营现金支持程度；亏损时需另行解读",
+            "direction": 0,
+            "annual_values": {
+              "2025": 1.3371238903291696,
+              "2024": 1.345057638195516,
+              "2023": 1.2103481156976825
+            },
+            "unavailable": {},
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2025,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 101832,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 2,
+                "raw": "$ 101,832"
+              },
+              {
+                "year": 2024,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 88136,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 4,
+                "raw": "$ 88,136"
+              },
+              {
+                "year": 2023,
+                "field": "net_income",
+                "label": "Net income",
+                "value": 72361,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 19,
+                "column": 6,
+                "raw": "$ 72,361"
+              },
+              {
+                "year": 2025,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 136162,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 20,
+                "column": 2,
+                "raw": "136,162"
+              },
+              {
+                "year": 2024,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 118548,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 20,
+                "column": 4,
+                "raw": "118,548"
+              },
+              {
+                "year": 2023,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 87582,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 20,
+                "column": 6,
+                "raw": "87,582"
+              }
+            ],
+            "category": "现金流质量",
+            "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表16 行19 列2 | 2025 | Net income | $ 101,832",
+              "line": 4,
+              "page": null
+            }
+          },
+          {
+            "name": "经营现金收入比",
+            "expression": "operating_cash_flow/revenue",
+            "logic": "每单位收入对应的经营现金净流量",
+            "direction": 0,
+            "annual_values": {
+              "2025": 0.48331700529596344,
+              "2024": 0.48362856047192826,
+              "2023": 0.4132883467427978
+            },
+            "unavailable": {},
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2025,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 281724,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 6,
+                "column": 2,
+                "raw": "281,724"
+              },
+              {
+                "year": 2024,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 245122,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 6,
+                "column": 4,
+                "raw": "245,122"
+              },
+              {
+                "year": 2023,
+                "field": "revenue",
+                "label": "Total revenue",
+                "value": 211915,
+                "unit": "数量级：millions",
+                "table": 16,
+                "row": 6,
+                "column": 6,
+                "raw": "211,915"
+              },
+              {
+                "year": 2025,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 136162,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 20,
+                "column": 2,
+                "raw": "136,162"
+              },
+              {
+                "year": 2024,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 118548,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 20,
+                "column": 4,
+                "raw": "118,548"
+              },
+              {
+                "year": 2023,
+                "field": "operating_cash_flow",
+                "label": "Net cash from operations",
+                "value": 87582,
+                "unit": "数量级：millions",
+                "table": 19,
+                "row": 20,
+                "column": 6,
+                "raw": "87,582"
+              }
+            ],
+            "category": "现金流质量",
+            "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表16 行6 列2 | 2025 | Total revenue | 281,724",
+              "line": 1,
+              "page": null
+            }
+          },
+          {
+            "name": "权益资产比",
+            "expression": "book_equity/total_assets",
+            "logic": "期末资产中账面权益所占比例",
+            "direction": 0,
+            "annual_values": {
+              "2025": 0.554890687121064,
+              "2024": 0.524202255922431,
+              "2023": null
+            },
+            "unavailable": {
+              "2023": "缺少科目"
+            },
+            "extraction_mode": "derived_annual_ratio",
+            "source_facts": [
+              {
+                "year": 2025,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 619003,
+                "unit": "数量级：millions",
+                "table": 18,
+                "row": 18,
+                "column": 2,
+                "raw": "$ 619,003"
+              },
+              {
+                "year": 2024,
+                "field": "total_assets",
+                "label": "Total assets",
+                "value": 512163,
+                "unit": "数量级：millions",
+                "table": 18,
+                "row": 18,
+                "column": 4,
+                "raw": "$ 512,163"
+              },
+              {
+                "year": 2025,
+                "field": "book_equity",
+                "label": "Total stockholders' equity",
+                "value": 343479,
+                "unit": "数量级：millions",
+                "table": 18,
+                "row": 41,
+                "column": 2,
+                "raw": "343,479"
+              },
+              {
+                "year": 2024,
+                "field": "book_equity",
+                "label": "Total stockholders' equity",
+                "value": 268477,
+                "unit": "数量级：millions",
+                "table": 18,
+                "row": 41,
+                "column": 4,
+                "raw": "268,477"
+              }
+            ],
+            "category": "资本结构",
+            "category_basis": "公式使用账面权益，考察权益与资产结构",
+            "classification_method": "explicit_formula_dependencies_v1",
+            "candidate_role": "research",
+            "evidence": {
+              "quote": "表18 行18 列2 | 2025 | Total assets | $ 619,003",
+              "line": 7,
+              "page": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "overlap": [
+    {
+      "field": "revenue",
+      "year": 2024,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 245122
+        },
+        {
+          "report": 2025,
+          "value": 245122
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "revenue",
+      "year": 2023,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 211915
+        },
+        {
+          "report": 2025,
+          "value": 211915
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "net_income",
+      "year": 2024,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 88136
+        },
+        {
+          "report": 2025,
+          "value": 88136
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "net_income",
+      "year": 2023,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 72361
+        },
+        {
+          "report": 2025,
+          "value": 72361
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "total_assets",
+      "year": 2024,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 512163
+        },
+        {
+          "report": 2025,
+          "value": 512163
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "liabilities",
+      "year": 2024,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 243686
+        },
+        {
+          "report": 2025,
+          "value": 243686
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "book_equity",
+      "year": 2024,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 268477
+        },
+        {
+          "report": 2025,
+          "value": 268477
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "operating_cash_flow",
+      "year": 2024,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 118548
+        },
+        {
+          "report": 2025,
+          "value": 118548
+        }
+      ],
+      "consistent": true
+    },
+    {
+      "field": "operating_cash_flow",
+      "year": 2023,
+      "observations": [
+        {
+          "report": 2024,
+          "value": 87582
+        },
+        {
+          "report": 2025,
+          "value": 87582
+        }
+      ],
+      "consistent": true
+    }
+  ],
+  "merged": {
+    "years": [
+      2025,
+      2024,
+      2023,
+      2022
+    ],
+    "unit": "百万元",
+    "facts": [
+      {
+        "year": 2025,
+        "field": "revenue",
+        "label": "营业收入",
+        "value": 281724,
+        "unit": "百万元",
+        "table": 1,
+        "row": 3,
+        "column": 2,
+        "raw": "281724"
+      },
+      {
+        "year": 2024,
+        "field": "revenue",
+        "label": "营业收入",
+        "value": 245122,
+        "unit": "百万元",
+        "table": 1,
+        "row": 3,
+        "column": 3,
+        "raw": "245122"
+      },
+      {
+        "year": 2023,
+        "field": "revenue",
+        "label": "营业收入",
+        "value": 211915,
+        "unit": "百万元",
+        "table": 1,
+        "row": 3,
+        "column": 4,
+        "raw": "211915"
+      },
+      {
+        "year": 2022,
+        "field": "revenue",
+        "label": "营业收入",
+        "value": 198270,
+        "unit": "百万元",
+        "table": 1,
+        "row": 3,
+        "column": 5,
+        "raw": "198270"
+      },
+      {
+        "year": 2025,
+        "field": "net_income",
+        "label": "净利润",
+        "value": 101832,
+        "unit": "百万元",
+        "table": 1,
+        "row": 4,
+        "column": 2,
+        "raw": "101832"
+      },
+      {
+        "year": 2024,
+        "field": "net_income",
+        "label": "净利润",
+        "value": 88136,
+        "unit": "百万元",
+        "table": 1,
+        "row": 4,
+        "column": 3,
+        "raw": "88136"
+      },
+      {
+        "year": 2023,
+        "field": "net_income",
+        "label": "净利润",
+        "value": 72361,
+        "unit": "百万元",
+        "table": 1,
+        "row": 4,
+        "column": 4,
+        "raw": "72361"
+      },
+      {
+        "year": 2022,
+        "field": "net_income",
+        "label": "净利润",
+        "value": 72738,
+        "unit": "百万元",
+        "table": 1,
+        "row": 4,
+        "column": 5,
+        "raw": "72738"
+      },
+      {
+        "year": 2025,
+        "field": "total_assets",
+        "label": "资产总计",
+        "value": 619003,
+        "unit": "百万元",
+        "table": 1,
+        "row": 5,
+        "column": 2,
+        "raw": "619003"
+      },
+      {
+        "year": 2024,
+        "field": "total_assets",
+        "label": "资产总计",
+        "value": 512163,
+        "unit": "百万元",
+        "table": 1,
+        "row": 5,
+        "column": 3,
+        "raw": "512163"
+      },
+      {
+        "year": 2023,
+        "field": "total_assets",
+        "label": "资产总计",
+        "value": 411976,
+        "unit": "百万元",
+        "table": 1,
+        "row": 5,
+        "column": 4,
+        "raw": "411976"
+      },
+      {
+        "year": 2025,
+        "field": "book_equity",
+        "label": "股东权益合计",
+        "value": 343479,
+        "unit": "百万元",
+        "table": 1,
+        "row": 6,
+        "column": 2,
+        "raw": "343479"
+      },
+      {
+        "year": 2024,
+        "field": "book_equity",
+        "label": "股东权益合计",
+        "value": 268477,
+        "unit": "百万元",
+        "table": 1,
+        "row": 6,
+        "column": 3,
+        "raw": "268477"
+      },
+      {
+        "year": 2023,
+        "field": "book_equity",
+        "label": "股东权益合计",
+        "value": 206223,
+        "unit": "百万元",
+        "table": 1,
+        "row": 6,
+        "column": 4,
+        "raw": "206223"
+      },
+      {
+        "year": 2025,
+        "field": "liabilities",
+        "label": "负债合计",
+        "value": 275524,
+        "unit": "百万元",
+        "table": 1,
+        "row": 7,
+        "column": 2,
+        "raw": "275524"
+      },
+      {
+        "year": 2024,
+        "field": "liabilities",
+        "label": "负债合计",
+        "value": 243686,
+        "unit": "百万元",
+        "table": 1,
+        "row": 7,
+        "column": 3,
+        "raw": "243686"
+      },
+      {
+        "year": 2023,
+        "field": "liabilities",
+        "label": "负债合计",
+        "value": 205753,
+        "unit": "百万元",
+        "table": 1,
+        "row": 7,
+        "column": 4,
+        "raw": "205753"
+      },
+      {
+        "year": 2025,
+        "field": "operating_cash_flow",
+        "label": "经营活动产生的现金流量净额",
+        "value": 136162,
+        "unit": "百万元",
+        "table": 1,
+        "row": 8,
+        "column": 2,
+        "raw": "136162"
+      },
+      {
+        "year": 2024,
+        "field": "operating_cash_flow",
+        "label": "经营活动产生的现金流量净额",
+        "value": 118548,
+        "unit": "百万元",
+        "table": 1,
+        "row": 8,
+        "column": 3,
+        "raw": "118548"
+      },
+      {
+        "year": 2023,
+        "field": "operating_cash_flow",
+        "label": "经营活动产生的现金流量净额",
+        "value": 87582,
+        "unit": "百万元",
+        "table": 1,
+        "row": 8,
+        "column": 4,
+        "raw": "87582"
+      },
+      {
+        "year": 2022,
+        "field": "operating_cash_flow",
+        "label": "经营活动产生的现金流量净额",
+        "value": 89035,
+        "unit": "百万元",
+        "table": 1,
+        "row": 8,
+        "column": 5,
+        "raw": "89035"
+      }
+    ],
+    "checks": {
+      "2025": {
+        "balance": "matched"
+      },
+      "2024": {
+        "balance": "matched"
+      },
+      "2023": {
+        "balance": "matched"
+      },
+      "2022": {
+        "balance": "missing_inputs"
+      }
+    },
+    "tables_used": [
+      1
+    ],
+    "ratios": [
+      {
+        "name": "销售净利率",
+        "expression": "net_income/revenue",
+        "logic": "每单位收入转化的净利润",
+        "direction": 0,
+        "annual_values": {
+          "2025": 0.3614601524896707,
+          "2024": 0.35955972944084985,
+          "2023": 0.3414623787839464,
+          "2022": 0.3668633681343622
+        },
+        "unavailable": {},
+        "extraction_mode": "derived_annual_ratio",
+        "source_facts": [
+          {
+            "year": 2025,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 281724,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 2,
+            "raw": "281724"
+          },
+          {
+            "year": 2024,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 245122,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 3,
+            "raw": "245122"
+          },
+          {
+            "year": 2023,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 211915,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 4,
+            "raw": "211915"
+          },
+          {
+            "year": 2022,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 198270,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 5,
+            "raw": "198270"
+          },
+          {
+            "year": 2025,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 101832,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 2,
+            "raw": "101832"
+          },
+          {
+            "year": 2024,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 88136,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 3,
+            "raw": "88136"
+          },
+          {
+            "year": 2023,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 72361,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 4,
+            "raw": "72361"
+          },
+          {
+            "year": 2022,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 72738,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 5,
+            "raw": "72738"
+          }
+        ],
+        "category": "盈利能力",
+        "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+        "classification_method": "explicit_formula_dependencies_v1",
+        "candidate_role": "research",
+        "evidence": {
+          "quote": "表1 行3 列2 | 2025 | 营业收入 | 281724",
+          "line": 1,
+          "page": null
+        }
+      },
+      {
+        "name": "期末资产净利率",
+        "expression": "net_income/total_assets",
+        "logic": "当期利润与期末资产之比，分母不是平均资产",
+        "direction": 0,
+        "annual_values": {
+          "2025": 0.16450970350709124,
+          "2024": 0.17208583985957596,
+          "2023": 0.175643726819038,
+          "2022": null
+        },
+        "unavailable": {
+          "2022": "缺少科目"
+        },
+        "extraction_mode": "derived_annual_ratio",
+        "source_facts": [
+          {
+            "year": 2025,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 101832,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 2,
+            "raw": "101832"
+          },
+          {
+            "year": 2024,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 88136,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 3,
+            "raw": "88136"
+          },
+          {
+            "year": 2023,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 72361,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 4,
+            "raw": "72361"
+          },
+          {
+            "year": 2022,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 72738,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 5,
+            "raw": "72738"
+          },
+          {
+            "year": 2025,
+            "field": "total_assets",
+            "label": "资产总计",
+            "value": 619003,
+            "unit": "百万元",
+            "table": 1,
+            "row": 5,
+            "column": 2,
+            "raw": "619003"
+          },
+          {
+            "year": 2024,
+            "field": "total_assets",
+            "label": "资产总计",
+            "value": 512163,
+            "unit": "百万元",
+            "table": 1,
+            "row": 5,
+            "column": 3,
+            "raw": "512163"
+          },
+          {
+            "year": 2023,
+            "field": "total_assets",
+            "label": "资产总计",
+            "value": 411976,
+            "unit": "百万元",
+            "table": 1,
+            "row": 5,
+            "column": 4,
+            "raw": "411976"
+          }
+        ],
+        "category": "盈利能力",
+        "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+        "classification_method": "explicit_formula_dependencies_v1",
+        "candidate_role": "research",
+        "evidence": {
+          "quote": "表1 行4 列2 | 2025 | 净利润 | 101832",
+          "line": 5,
+          "page": null
+        }
+      },
+      {
+        "name": "经营现金净利比",
+        "expression": "operating_cash_flow/net_income",
+        "logic": "利润的经营现金支持程度；亏损时需另行解读",
+        "direction": 0,
+        "annual_values": {
+          "2025": 1.3371238903291696,
+          "2024": 1.345057638195516,
+          "2023": 1.2103481156976825,
+          "2022": 1.224050702521378
+        },
+        "unavailable": {},
+        "extraction_mode": "derived_annual_ratio",
+        "source_facts": [
+          {
+            "year": 2025,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 101832,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 2,
+            "raw": "101832"
+          },
+          {
+            "year": 2024,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 88136,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 3,
+            "raw": "88136"
+          },
+          {
+            "year": 2023,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 72361,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 4,
+            "raw": "72361"
+          },
+          {
+            "year": 2022,
+            "field": "net_income",
+            "label": "净利润",
+            "value": 72738,
+            "unit": "百万元",
+            "table": 1,
+            "row": 4,
+            "column": 5,
+            "raw": "72738"
+          },
+          {
+            "year": 2025,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 136162,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 2,
+            "raw": "136162"
+          },
+          {
+            "year": 2024,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 118548,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 3,
+            "raw": "118548"
+          },
+          {
+            "year": 2023,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 87582,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 4,
+            "raw": "87582"
+          },
+          {
+            "year": 2022,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 89035,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 5,
+            "raw": "89035"
+          }
+        ],
+        "category": "现金流质量",
+        "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+        "classification_method": "explicit_formula_dependencies_v1",
+        "candidate_role": "research",
+        "evidence": {
+          "quote": "表1 行4 列2 | 2025 | 净利润 | 101832",
+          "line": 5,
+          "page": null
+        }
+      },
+      {
+        "name": "经营现金收入比",
+        "expression": "operating_cash_flow/revenue",
+        "logic": "每单位收入对应的经营现金净流量",
+        "direction": 0,
+        "annual_values": {
+          "2025": 0.48331700529596344,
+          "2024": 0.48362856047192826,
+          "2023": 0.4132883467427978,
+          "2022": 0.44905936349422504
+        },
+        "unavailable": {},
+        "extraction_mode": "derived_annual_ratio",
+        "source_facts": [
+          {
+            "year": 2025,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 281724,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 2,
+            "raw": "281724"
+          },
+          {
+            "year": 2024,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 245122,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 3,
+            "raw": "245122"
+          },
+          {
+            "year": 2023,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 211915,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 4,
+            "raw": "211915"
+          },
+          {
+            "year": 2022,
+            "field": "revenue",
+            "label": "营业收入",
+            "value": 198270,
+            "unit": "百万元",
+            "table": 1,
+            "row": 3,
+            "column": 5,
+            "raw": "198270"
+          },
+          {
+            "year": 2025,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 136162,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 2,
+            "raw": "136162"
+          },
+          {
+            "year": 2024,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 118548,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 3,
+            "raw": "118548"
+          },
+          {
+            "year": 2023,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 87582,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 4,
+            "raw": "87582"
+          },
+          {
+            "year": 2022,
+            "field": "operating_cash_flow",
+            "label": "经营活动产生的现金流量净额",
+            "value": 89035,
+            "unit": "百万元",
+            "table": 1,
+            "row": 8,
+            "column": 5,
+            "raw": "89035"
+          }
+        ],
+        "category": "现金流质量",
+        "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+        "classification_method": "explicit_formula_dependencies_v1",
+        "candidate_role": "research",
+        "evidence": {
+          "quote": "表1 行3 列2 | 2025 | 营业收入 | 281724",
+          "line": 1,
+          "page": null
+        }
+      },
+      {
+        "name": "权益资产比",
+        "expression": "book_equity/total_assets",
+        "logic": "期末资产中账面权益所占比例",
+        "direction": 0,
+        "annual_values": {
+          "2025": 0.554890687121064,
+          "2024": 0.524202255922431,
+          "2023": 0.500570421577956,
+          "2022": null
+        },
+        "unavailable": {
+          "2022": "缺少科目"
+        },
+        "extraction_mode": "derived_annual_ratio",
+        "source_facts": [
+          {
+            "year": 2025,
+            "field": "total_assets",
+            "label": "资产总计",
+            "value": 619003,
+            "unit": "百万元",
+            "table": 1,
+            "row": 5,
+            "column": 2,
+            "raw": "619003"
+          },
+          {
+            "year": 2024,
+            "field": "total_assets",
+            "label": "资产总计",
+            "value": 512163,
+            "unit": "百万元",
+            "table": 1,
+            "row": 5,
+            "column": 3,
+            "raw": "512163"
+          },
+          {
+            "year": 2023,
+            "field": "total_assets",
+            "label": "资产总计",
+            "value": 411976,
+            "unit": "百万元",
+            "table": 1,
+            "row": 5,
+            "column": 4,
+            "raw": "411976"
+          },
+          {
+            "year": 2025,
+            "field": "book_equity",
+            "label": "股东权益合计",
+            "value": 343479,
+            "unit": "百万元",
+            "table": 1,
+            "row": 6,
+            "column": 2,
+            "raw": "343479"
+          },
+          {
+            "year": 2024,
+            "field": "book_equity",
+            "label": "股东权益合计",
+            "value": 268477,
+            "unit": "百万元",
+            "table": 1,
+            "row": 6,
+            "column": 3,
+            "raw": "268477"
+          },
+          {
+            "year": 2023,
+            "field": "book_equity",
+            "label": "股东权益合计",
+            "value": 206223,
+            "unit": "百万元",
+            "table": 1,
+            "row": 6,
+            "column": 4,
+            "raw": "206223"
+          }
+        ],
+        "category": "资本结构",
+        "category_basis": "公式使用账面权益，考察权益与资产结构",
+        "classification_method": "explicit_formula_dependencies_v1",
+        "candidate_role": "research",
+        "evidence": {
+          "quote": "表1 行5 列2 | 2025 | 资产总计 | 619003",
+          "line": 9,
+          "page": null
+        }
+      }
+    ]
+  }
+}

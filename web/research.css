@@ -1,0 +1,47 @@
+:root { --ink: #182d32; --accent: #096d5c; --accent2: #2558a6; font-variant-numeric: tabular-nums }
+body { background: #fff; color: var(--ink) }
+.sidebar { background: #f4f7f8 }
+.brand span { font-size: 12px; color: #6d7b84 }
+.page-header { padding-bottom: 16px; flex-wrap: wrap; gap: 8px }
+main { padding-top: 24px }
+#annual { margin-bottom: 16px }
+.annual-head, .annual-footer, .chart-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #596977 }
+#annual-years { display: flex; gap: 2px; flex-wrap: wrap }
+#annual-years button, #play-years, #load-annual { min-height: 30px; padding: 4px 10px; background: transparent; border: 0; color: var(--accent) }
+#annual-years button[aria-pressed=true] { background: #1c383e; color: white }
+#annual-years button:hover, #play-years:hover, #load-annual:hover { background: #dcecea; color: #103d39 }
+.annual-grid { margin: 14px 0 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .84fr); border-block: 1px solid var(--line); gap: 32px }
+#annual-rows button, .annual-row-labels { width: 100%; display: grid; grid-template-columns: 1.55fr 1fr .9fr .9fr; text-align: right; align-items: center; column-gap: 6px; padding: 10px 8px; color: var(--ink); font-size: 13px; border: 0; border-radius: 0; border-bottom: 1px solid #e5ebef; font-variant-numeric: tabular-nums }
+#annual-rows button:last-child { border: none }
+#annual-rows button[aria-pressed=true] { background: #ebf6f2; box-shadow: inset 3px 0 0 #147663 }
+#annual-rows .annual-row-labels { font-size: 11px; color: #70818a }
+#annual-rows span:first-child { text-align: left }
+#annual-rows small { font-size: 11px; color: #557078 }
+#annual-rows b { color: #114542; font-size: 14px; font-weight: 600 }
+#annual-rows em { color: var(--accent2); font-style: normal; font-size: 12px }
+#annual-rows em.negative { color: #9e422f }
+.annual-chart { min-width: 0; padding: 6px 0 }
+.chart-heading strong { font-size: 14px; color: var(--ink) }
+#play-years { font-size: 16px; font-weight: 700; width: 37px }
+#annual-plot { width: 100%; display: block; height: 148px }
+#ratio-formula { display: block; font-size: 13px; font-weight: 550; margin-top: 6px; overflow-wrap: anywhere }
+#ratio-location { margin: 4px 0; font-size: 11px; overflow-wrap: anywhere; color: #637780 }
+.annual-footer .links { align-items: center }
+#notice { position: static; padding: 7px 12px }
+.section { padding: 20px 0 }
+.section-heading { margin-bottom: 14px }
+#candidate-body td { overflow-wrap:anywhere }
+#review-summary, #document-summary, #dataset-summary, .results-section { overflow-wrap:anywhere }
+@media(max-width:1060px){.annual-grid {grid-template-columns: minmax(0, 1fr);gap: 4px}.annual-chart { border-top: 1px solid var(--line) }}
+@media(max-width:520px){
+  #annual-rows button,.annual-row-labels { grid-template-columns: 1.45fr 1fr .9fr .9fr; gap: 3px; font-size: 12px; padding-inline: 5px }
+  #annual-rows b { font-size: 12px }
+  #annual-rows small, #annual-rows em { font-size: 10px }
+  #case-title {font-size: 21px}
+  .annual-head {gap: 5px}
+  .annual-footer {gap: 5px}
+  .two-fields {grid-template-columns:minmax(0,1fr)}
+  .page-header {padding-bottom: 10px}
+  .annual-grid {margin-top: 8px}
+  #annual-plot {height: 132px}
+}

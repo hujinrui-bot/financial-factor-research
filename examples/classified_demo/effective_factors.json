@@ -1,0 +1,126 @@
+{
+  "run_id": "run_748681ae18019cd94271",
+  "evidence_mode": "synthetic",
+  "factors": [
+    {
+      "name": "二十日动量",
+      "expression": "pct_change(close,20)",
+      "logic": "过去二十个工作日的价格延续假设",
+      "direction": 1,
+      "evidence": {
+        "line": 18,
+        "quote": "| 二十日动量 | pct_change(close,20) | 过去二十个工作日的价格延续假设 | 正向 |"
+      },
+      "candidate_id": "cf_50db14e6bd0e14be",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "valid",
+      "reasons": [
+        "验证集与测试集均通过当前预设阈值；结论仅适用于当前数据证据类型"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "趋势动量",
+      "category_basis": "公式使用价格及其历史变化或滚动位置",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "adf1dc260c14ef615beaf3d334ceb3768d28c96c4f2c4fd68e930f7e8ce62b63",
+      "required_history": 21,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "close": {
+          "field": "close",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_50db14e6bd0e14be.py",
+      "code_sha256": "b59024cb8bdc9c1e66d3458cbf74e406480a39d026eace5c40d5eaa8087eaf46",
+      "validation": {
+        "status": "valid",
+        "reasons": [
+          "验证集与测试集均通过当前预设阈值；结论仅适用于当前数据证据类型"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 227,
+            "paired_observations": 5448,
+            "eligible_observations": 5928,
+            "coverage": 0.9190283400809717,
+            "ic_mean": 0.016578551400948938,
+            "rank_ic_mean": 0.022080061290940436,
+            "icir": 0.07321068758659605,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.038966441746859266,
+              0.0680459466561204
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.14766292317704602,
+            "rank_ic_mean": 0.09137039075399012,
+            "icir": 0.8309104493166923,
+            "ic_mean_block_bootstrap_ci95": [
+              0.08924474404233781,
+              0.2153847905793294
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.09013329654221071,
+            "rank_ic_mean": 0.0867914144193726,
+            "icir": 0.4078677885281384,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.0041116060829250916,
+              0.1658377332219904
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 9600,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_50db14e6bd0e14be.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_50db14e6bd0e14be.csv"
+    }
+  ]
+}

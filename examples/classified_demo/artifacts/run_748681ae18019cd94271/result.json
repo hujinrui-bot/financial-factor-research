@@ -1,0 +1,1078 @@
+{
+  "schema_version": "2.0",
+  "engine_version": "0.3.0",
+  "run_id": "run_748681ae18019cd94271",
+  "evidence_mode": "synthetic",
+  "extractor": "markdown_table",
+  "document": {
+    "name": "demo_report.md",
+    "source_type": "md",
+    "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+    "text_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+    "characters": 1606,
+    "page_count": null,
+    "newline_normalization": "LF",
+    "text_integrity_verified": true,
+    "warnings": []
+  },
+  "dataset": {
+    "counts": {
+      "assets": 24,
+      "days": 420,
+      "financial_rows": 240,
+      "market_rows": 10080
+    },
+    "evidence_mode": "synthetic",
+    "mechanism": {
+      "calendar": "Weekdays only, not an exchange holiday calendar; UTC midnight timestamps.",
+      "evidence": "Fully synthetic pipeline validation, never evidence of real investment returns.",
+      "financial": "Positive quarterly levels with independent noise; four pre-start quarters; 30-65 calendar-day release lag.",
+      "market": "Clipped AR(1) log returns with shared AR(1) shock and independent innovations; see demo_report.md."
+    },
+    "schema_version": "1.0",
+    "seed": 42,
+    "sha256": {
+      "financial.csv": "949a36552cc345fc75fbaba73ec80d0d86f3398a1da1766538f9874d811285ac",
+      "market.csv": "1d088fbc6711348ba11040c63c4b681a137244d72e80341c5b1076ac1e589b59"
+    },
+    "units": {
+      "book_equity": "synthetic currency, quarter-end stock",
+      "close": "synthetic currency per unit",
+      "net_income": "synthetic currency, single quarter",
+      "open_interest": "units",
+      "operating_cash_flow": "synthetic currency, single quarter",
+      "revenue": "synthetic currency, single quarter",
+      "total_assets": "synthetic currency, quarter-end stock",
+      "volume": "units per business day"
+    }
+  },
+  "data_sha256": "e56313ab47f6c88c86ee6b8518fffdc37b6a3374c324acf243e879f41908d6ca",
+  "policy_sha256": "edde5c59901397faf994ee617560fd257f0f242f4303a48e9adc6b9cf556053a",
+  "extractor_configuration": {
+    "method": "table",
+    "version": "1.0"
+  },
+  "policy": {
+    "horizon": 5,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "minimum_assets": 8,
+    "minimum_dates": 20,
+    "minimum_coverage": 0.6,
+    "minimum_ic": 0.015,
+    "minimum_icir": 0.1,
+    "policy_id": "synthetic-demo-policy",
+    "policy_version": "1.0",
+    "bootstrap_samples": 200,
+    "block_length": 5
+  },
+  "status_counts": {
+    "invalid": 8,
+    "valid": 1,
+    "pending_data": 1,
+    "duplicate": 1
+  },
+  "factors": [
+    {
+      "name": "换手持仓比",
+      "expression": "volume/open_interest",
+      "logic": "成交相对于存量持仓的活跃程度；零持仓时该比值应视为缺失",
+      "direction": 1,
+      "evidence": {
+        "line": 17,
+        "quote": "| 换手持仓比 | volume/open_interest | 成交相对于存量持仓的活跃程度；零持仓时该比值应视为缺失 | 正向 |"
+      },
+      "candidate_id": "cf_6e88893b58f695f3",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值",
+        "test：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "交易活跃度",
+      "category_basis": "公式使用成交量或持仓量",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "c9646cd0b6b31ef1cbc33c50ae2c7e6826a7a360574186550352d383c65d0d9c",
+      "required_history": 1,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "open_interest": {
+          "field": "open_interest",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        },
+        "volume": {
+          "field": "volume",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_6e88893b58f695f3.py",
+      "code_sha256": "812ff9480eb1a09505e5887502a21f88ad8f6b71fd1c4757549dfa072ce91508",
+      "validation": {
+        "status": "invalid",
+        "reasons": [
+          "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值",
+          "test：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 247,
+            "paired_observations": 5928,
+            "eligible_observations": 5928,
+            "coverage": 1.0,
+            "ic_mean": -0.005685940407078516,
+            "rank_ic_mean": 0.0008977292730153225,
+            "icir": -0.026904235099505548,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.047435226408456585,
+              0.03807254014462039
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": -0.05195032561027281,
+            "rank_ic_mean": -0.01266923500275179,
+            "icir": -0.2857723187888159,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.12297307176363348,
+              0.0056655134154761705
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": -0.04478661290442738,
+            "rank_ic_mean": -0.055960374243258136,
+            "icir": -0.23215179696084032,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.10922359914924372,
+              0.049780406983068695
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 10080,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_6e88893b58f695f3.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_6e88893b58f695f3.csv"
+    },
+    {
+      "name": "二十日动量",
+      "expression": "pct_change(close,20)",
+      "logic": "过去二十个工作日的价格延续假设",
+      "direction": 1,
+      "evidence": {
+        "line": 18,
+        "quote": "| 二十日动量 | pct_change(close,20) | 过去二十个工作日的价格延续假设 | 正向 |"
+      },
+      "candidate_id": "cf_50db14e6bd0e14be",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "valid",
+      "reasons": [
+        "验证集与测试集均通过当前预设阈值；结论仅适用于当前数据证据类型"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "趋势动量",
+      "category_basis": "公式使用价格及其历史变化或滚动位置",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "adf1dc260c14ef615beaf3d334ceb3768d28c96c4f2c4fd68e930f7e8ce62b63",
+      "required_history": 21,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "close": {
+          "field": "close",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_50db14e6bd0e14be.py",
+      "code_sha256": "b59024cb8bdc9c1e66d3458cbf74e406480a39d026eace5c40d5eaa8087eaf46",
+      "validation": {
+        "status": "valid",
+        "reasons": [
+          "验证集与测试集均通过当前预设阈值；结论仅适用于当前数据证据类型"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 227,
+            "paired_observations": 5448,
+            "eligible_observations": 5928,
+            "coverage": 0.9190283400809717,
+            "ic_mean": 0.016578551400948938,
+            "rank_ic_mean": 0.022080061290940436,
+            "icir": 0.07321068758659605,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.038966441746859266,
+              0.0680459466561204
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.14766292317704602,
+            "rank_ic_mean": 0.09137039075399012,
+            "icir": 0.8309104493166923,
+            "ic_mean_block_bootstrap_ci95": [
+              0.08924474404233781,
+              0.2153847905793294
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.09013329654221071,
+            "rank_ic_mean": 0.0867914144193726,
+            "icir": 0.4078677885281384,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.0041116060829250916,
+              0.1658377332219904
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 9600,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_50db14e6bd0e14be.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_50db14e6bd0e14be.csv"
+    },
+    {
+      "name": "二十日波动率",
+      "expression": "rolling_std(pct_change(close,1),20)",
+      "logic": "日收益波动衡量风险暴露，低波动假设有待验证",
+      "direction": -1,
+      "evidence": {
+        "line": 19,
+        "quote": "| 二十日波动率 | rolling_std(pct_change(close,1),20) | 日收益波动衡量风险暴露，低波动假设有待验证 | 负向 |"
+      },
+      "candidate_id": "cf_a59b98d72071df9e",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "波动风险",
+      "category_basis": "公式显式计算历史窗口标准差",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "848ab5094c4d71e8028bac7ff970abedf6abd2d25dedcb518dadf3e7d922d62f",
+      "required_history": 21,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "close": {
+          "field": "close",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_a59b98d72071df9e.py",
+      "code_sha256": "2aeb5b4eb0bf2d150ad7d72ce6a379f65f3585fec30d3606733ad0a8abf3485d",
+      "validation": {
+        "status": "invalid",
+        "reasons": [
+          "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 227,
+            "paired_observations": 5448,
+            "eligible_observations": 5928,
+            "coverage": 0.9190283400809717,
+            "ic_mean": -0.060027491682037803,
+            "rank_ic_mean": -0.05941390538211072,
+            "icir": -0.29973295761276064,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.10642415255317031,
+              -0.018788567421235126
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": -0.02144369121988699,
+            "rank_ic_mean": 0.016081452944413866,
+            "icir": -0.08901026560813693,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.11009198203328523,
+              0.07283997433105857
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.108119672750361,
+            "rank_ic_mean": 0.12481012658227847,
+            "icir": 0.4273372723100729,
+            "ic_mean_block_bootstrap_ci95": [
+              0.002844102006143246,
+              0.21730080217311767
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 9600,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_a59b98d72071df9e.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_a59b98d72071df9e.csv"
+    },
+    {
+      "name": "相对成交量",
+      "expression": "volume/rolling_mean(volume,20)",
+      "logic": "当前交易活跃程度相对近期均量的偏离",
+      "direction": 1,
+      "evidence": {
+        "line": 20,
+        "quote": "| 相对成交量 | volume/rolling_mean(volume,20) | 当前交易活跃程度相对近期均量的偏离 | 正向 |"
+      },
+      "candidate_id": "cf_592de017f5504ddd",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "交易活跃度",
+      "category_basis": "公式使用成交量或持仓量",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "6ae1a1e4d149af1817b7661ce60611cd5bae1cded4e131583ef3d073e1ef6a06",
+      "required_history": 20,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "volume": {
+          "field": "volume",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_592de017f5504ddd.py",
+      "code_sha256": "651bbe4c6f9b5fe5929e3c1f0337ddcc4894bba73ac7a2e95af3c1bd18eeba58",
+      "validation": {
+        "status": "invalid",
+        "reasons": [
+          "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 228,
+            "paired_observations": 5472,
+            "eligible_observations": 5928,
+            "coverage": 0.9230769230769231,
+            "ic_mean": -0.007671130694692736,
+            "rank_ic_mean": -0.007360793287566739,
+            "icir": -0.03731244602511901,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.03275303768384383,
+              0.01568978310296319
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.00859402597089626,
+            "rank_ic_mean": -0.013891029168959816,
+            "icir": 0.036860096139392014,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.037965335204735357,
+              0.046097373647801684
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.02363551610265758,
+            "rank_ic_mean": 0.02573472757292239,
+            "icir": 0.12340053575642053,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.013797704781856797,
+              0.06097232718944228
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 9624,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_592de017f5504ddd.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_592de017f5504ddd.csv"
+    },
+    {
+      "name": "季度资产盈利率",
+      "expression": "net_income/total_assets",
+      "logic": "已发布的季度利润相对于期末资产的盈利效率，非年化",
+      "direction": 1,
+      "evidence": {
+        "line": 21,
+        "quote": "| 季度资产盈利率 | net_income/total_assets | 已发布的季度利润相对于期末资产的盈利效率，非年化 | 正向 |"
+      },
+      "candidate_id": "cf_1bfcfb27f26a8352",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值",
+        "test：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "盈利能力",
+      "category_basis": "公式使用利润或营业收入，考察盈利与经营产出",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "b04b88d02044e80d5f571fca2b17fdf258ee86afe2cdc45be193c3783f5b083a",
+      "required_history": 1,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "net_income": {
+          "field": "net_income",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        },
+        "total_assets": {
+          "field": "total_assets",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_1bfcfb27f26a8352.py",
+      "code_sha256": "9dc31b865a4aafab380e87128c6a42b947634d9bbc0ba517e7438c0a324507e3",
+      "validation": {
+        "status": "invalid",
+        "reasons": [
+          "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值",
+          "test：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 247,
+            "paired_observations": 5928,
+            "eligible_observations": 5928,
+            "coverage": 1.0,
+            "ic_mean": -0.03867142335576909,
+            "rank_ic_mean": -0.03654990318605878,
+            "icir": -0.18106160036290828,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.07981818908192678,
+              0.012208260669350886
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.0126419005158335,
+            "rank_ic_mean": 0.030390753990093573,
+            "icir": 0.07017614150161783,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.05142605923823744,
+              0.08251641539092965
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": -0.0494324612505398,
+            "rank_ic_mean": -0.03080902586681344,
+            "icir": -0.24900607336899605,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.13092717201649612,
+              0.026376901568585423
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 10080,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_1bfcfb27f26a8352.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_1bfcfb27f26a8352.csv"
+    },
+    {
+      "name": "应计利润率",
+      "expression": "(net_income-operating_cash_flow)/total_assets",
+      "logic": "盈利中未由经营现金流支持的部分",
+      "direction": -1,
+      "evidence": {
+        "line": 22,
+        "quote": "| 应计利润率 | (net_income-operating_cash_flow)/total_assets | 盈利中未由经营现金流支持的部分 | 负向 |"
+      },
+      "candidate_id": "cf_c8ec6fc94b9de960",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "现金流质量",
+      "category_basis": "公式使用经营现金流，考察现金支持或应计部分",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "a4e07d7d5f7d114bab6ed087292f0c543dc1f7bd1f2fb7f9a3aedbcd54f2d4c8",
+      "required_history": 1,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "net_income": {
+          "field": "net_income",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        },
+        "operating_cash_flow": {
+          "field": "operating_cash_flow",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        },
+        "total_assets": {
+          "field": "total_assets",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_c8ec6fc94b9de960.py",
+      "code_sha256": "0a5e11945a78327a6406cc98712367643c060dae720b8689ba07fc28474af7bf",
+      "validation": {
+        "status": "invalid",
+        "reasons": [
+          "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 247,
+            "paired_observations": 5928,
+            "eligible_observations": 5928,
+            "coverage": 1.0,
+            "ic_mean": -0.011257001449088984,
+            "rank_ic_mean": -0.0075585284280936405,
+            "icir": -0.04784877973636383,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.0653158092097862,
+              0.04328861019177044
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": -0.057419726190719465,
+            "rank_ic_mean": -0.08640616400660428,
+            "icir": -0.2987590837633123,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.13545644578500265,
+              0.01957813549144674
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.05637381317265402,
+            "rank_ic_mean": 0.04509631260319208,
+            "icir": 0.27783210229601873,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.017382475852894277,
+              0.15567792512944184
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 10080,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_c8ec6fc94b9de960.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_c8ec6fc94b9de960.csv"
+    },
+    {
+      "name": "权益资产比",
+      "expression": "book_equity/total_assets",
+      "logic": "资本结构中的权益缓冲；不是账面市值比",
+      "direction": 1,
+      "evidence": {
+        "line": 23,
+        "quote": "| 权益资产比 | book_equity/total_assets | 资本结构中的权益缓冲；不是账面市值比 | 正向 |"
+      },
+      "candidate_id": "cf_d6e2f0987666f2e6",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值",
+        "test：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped",
+        "code_generated",
+        "code_checked",
+        "computed",
+        "validated",
+        "judged"
+      ],
+      "category": "资本结构",
+      "category_basis": "公式使用账面权益，考察权益与资产结构",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "research",
+      "formula_sha256": "8015b84fce3bd029246a786695afdf7fb42380e24c6b839248baed0f029f6352",
+      "required_history": 1,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "book_equity": {
+          "field": "book_equity",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        },
+        "total_assets": {
+          "field": "total_assets",
+          "source": "financial.csv",
+          "availability": "published_at <= signal_timestamp"
+        }
+      },
+      "code_path": "artifacts/run_748681ae18019cd94271/code/cf_d6e2f0987666f2e6.py",
+      "code_sha256": "3ac01d6983ea1caff80b6fbf898f09c4a419d7af71357c484038c00a439d3729",
+      "validation": {
+        "status": "invalid",
+        "reasons": [
+          "validation：未通过预先配置的方向性 IC 与非年化 ICIR 阈值",
+          "test：未通过预先配置的方向性 IC 与非年化 ICIR 阈值"
+        ],
+        "splits": {
+          "train": {
+            "n_dates": 247,
+            "paired_observations": 5928,
+            "eligible_observations": 5928,
+            "coverage": 1.0,
+            "ic_mean": -0.01607602734859437,
+            "rank_ic_mean": -0.0280373173737018,
+            "icir": -0.08434061238888405,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.06157622423707096,
+              0.03287791249041132
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-01-02",
+            "last_label_date": "2023-12-19",
+            "split_end": "2023-12-19"
+          },
+          "validation": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": 0.02416022722822046,
+            "rank_ic_mean": 0.03347275729223997,
+            "icir": 0.0956957614838286,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.07873123217237123,
+              0.1268961799340607
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2023-12-20",
+            "last_label_date": "2024-04-15",
+            "split_end": "2024-04-15"
+          },
+          "test": {
+            "n_dates": 79,
+            "paired_observations": 1896,
+            "eligible_observations": 1896,
+            "coverage": 1.0,
+            "ic_mean": -0.13654812579569603,
+            "rank_ic_mean": -0.12635112823335168,
+            "icir": -0.5783361121989065,
+            "ic_mean_block_bootstrap_ci95": [
+              -0.21786579089704045,
+              -0.0480956963379196
+            ],
+            "ci_status": "available",
+            "first_signal_date": "2024-04-16",
+            "last_label_date": "2024-08-09",
+            "split_end": "2024-08-09"
+          }
+        },
+        "policy": {
+          "horizon": 5,
+          "train_fraction": 0.6,
+          "validation_fraction": 0.2,
+          "minimum_assets": 8,
+          "minimum_dates": 20,
+          "minimum_coverage": 0.6,
+          "minimum_ic": 0.015,
+          "minimum_icir": 0.1,
+          "policy_id": "synthetic-demo-policy",
+          "policy_version": "1.0",
+          "bootstrap_samples": 200,
+          "block_length": 5
+        },
+        "metric_definition": "cross_sectional_ic_v1_nonannualized_icir"
+      },
+      "value_count": 10080,
+      "values_path": "artifacts/run_748681ae18019cd94271/values/cf_d6e2f0987666f2e6.csv",
+      "metrics_path": "artifacts/run_748681ae18019cd94271/metrics/cf_d6e2f0987666f2e6.csv"
+    },
+    {
+      "name": "诊断：负滞后",
+      "expression": "lag(close,-1)",
+      "logic": "非法前视参数，应被拒绝",
+      "direction": 1,
+      "evidence": {
+        "line": 24,
+        "quote": "| 诊断：负滞后 | lag(close,-1) | 非法前视参数，应被拒绝 | 正向 |"
+      },
+      "candidate_id": "cf_bace5d7ea4076822",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "窗口必须是 1 至 252 的正整数，禁止未来数据引用"
+      ],
+      "stages": [
+        "extracted"
+      ],
+      "category": "趋势动量",
+      "category_basis": "公式使用价格及其历史变化或滚动位置",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "diagnostic"
+    },
+    {
+      "name": "诊断：未知字段",
+      "expression": "market_cap/total_assets",
+      "logic": "输入不包含 market_cap，应标记不支持",
+      "direction": 1,
+      "evidence": {
+        "line": 25,
+        "quote": "| 诊断：未知字段 | market_cap/total_assets | 输入不包含 market_cap，应标记不支持 | 正向 |"
+      },
+      "candidate_id": "cf_775d1a720e572537",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "pending_data",
+      "reasons": [
+        "本地数据契约不包含字段: market_cap"
+      ],
+      "stages": [
+        "extracted",
+        "standardized"
+      ],
+      "category": "待分类",
+      "category_basis": "现有规则不足以确认经济含义，保留人工确认状态",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "diagnostic",
+      "formula_sha256": "57d77d31fe9a19ca723ab2e054b891f520a172f5d0ca28a665f2b758da9caafd",
+      "required_history": 1,
+      "unmapped_fields": [
+        "market_cap"
+      ]
+    },
+    {
+      "name": "诊断：重复表达式",
+      "expression": "pct_change(close,20)",
+      "logic": "与“二十日动量”相同，应识别重复来源",
+      "direction": 1,
+      "evidence": {
+        "line": 26,
+        "quote": "| 诊断：重复表达式 | pct_change(close,20) | 与“二十日动量”相同，应识别重复来源 | 正向 |"
+      },
+      "candidate_id": "cf_0e8178768b299b2e",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "duplicate",
+      "reasons": [
+        "与已有候选的规范化公式和方向一致"
+      ],
+      "stages": [
+        "extracted",
+        "standardized",
+        "mapped"
+      ],
+      "category": "趋势动量",
+      "category_basis": "公式使用价格及其历史变化或滚动位置",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "diagnostic",
+      "formula_sha256": "adf1dc260c14ef615beaf3d334ceb3768d28c96c4f2c4fd68e930f7e8ce62b63",
+      "required_history": 21,
+      "unmapped_fields": [],
+      "field_mapping": {
+        "close": {
+          "field": "close",
+          "source": "market.csv",
+          "availability": "current_or_past_observation"
+        }
+      },
+      "duplicate_of": "cf_50db14e6bd0e14be"
+    },
+    {
+      "name": "诊断：常数",
+      "expression": "1",
+      "logic": "无横截面或时间变化，应识别为常数无效候选",
+      "direction": 1,
+      "evidence": {
+        "line": 27,
+        "quote": "| 诊断：常数 | 1 | 无横截面或时间变化，应识别为常数无效候选 | 正向 |"
+      },
+      "candidate_id": "cf_d39acd5e2ea131a8",
+      "evidence_mode": "synthetic",
+      "source_sha256": "ccfd8619f8e2cbc66e25e6f27ef462ab499ef3ed4446965bc7af56400c7047d7",
+      "status": "invalid",
+      "reasons": [
+        "常数公式没有可研究的因子变化"
+      ],
+      "stages": [
+        "extracted",
+        "standardized"
+      ],
+      "category": "待分类",
+      "category_basis": "现有规则不足以确认经济含义，保留人工确认状态",
+      "classification_method": "explicit_formula_dependencies_v1",
+      "candidate_role": "diagnostic",
+      "formula_sha256": "5aad2c3f56f29ef5ca5f5332bf8e94f8274c514e786d5b319c137ea62b383c9c",
+      "required_history": 1
+    }
+  ],
+  "category_counts": {
+    "交易活跃度": 2,
+    "趋势动量": 3,
+    "波动风险": 1,
+    "盈利能力": 1,
+    "现金流质量": 1,
+    "资本结构": 1,
+    "待分类": 2
+  },
+  "contract": "local-panel-v1",
+  "all_candidates_preserved": true,
+  "artifact_directory": "artifacts/run_748681ae18019cd94271"
+}
