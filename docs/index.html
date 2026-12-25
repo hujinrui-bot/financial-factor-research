@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="金融文档因子挖掘与可追溯验证，整合财报证据、研报定义、时点计算、重复实验及行情研究。">
+  <meta name="description" content="FactorLab 金融文档因子研究与投研工作台，整合财报与研报证据、公式复核、发布时点计算、跨批验证、模型对照和历史行情工具。">
   <link rel="icon" href="data:,">
-  <title>FactorLab · 金融文档因子研究工作台</title>
+  <title>FactorLab · 金融文档因子研究与投研工作台</title>
   <style>:root{font-family:Inter,system-ui,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--page:#f4f5f7;--surface:#fff;--subtle:#f7f8fa;--subtle2:#f0f2f5;--text:#202633;--muted:#5c6575;--faint:#737e90;--line:#e4e7ec;--line-strong:#d6dce4;--brand:#ad3445;--brand-deep:#91273a;--brand-bg:#faedf0;--nav:#172034;--nav-panel:#202c43;--nav-text:#c7d0df;--nav-muted:#a7b2c5;--nav-active:#2c3549;--nav-top:#fbfaff;--up:#b33143;--down:#08775c;--up-bg:#fbeef0;--down-bg:#e9f5ef;--blue:#315cb2;--blue-bg:#eef3fd;--teal:#077b73;--teal-bg:#e8f5f4;--amber:#8a5609;--amber-bg:#fbf2df;--chart-line:#e8ebf0;--chart-grid:#e9edf2;--chart-info:#fbfcfe;--yellow-line:#ac7514;--purple-line:#8868ba;--shadow:0 2px 8px #24314b09;--radius:10px;--nav-width:206px;--header-h:59px;color-scheme:light;font-size:14px}
 html[data-theme="dark"]{--page:#131924;--surface:#1d2533;--subtle:#202c3c;--subtle2:#263345;--text:#e9eef5;--muted:#b5bfcd;--faint:#a7b2c1;--line:#333e50;--line-strong:#42516a;--brand:#f17b8a;--brand-deep:#da6576;--brand-bg:#452a36;--nav:#111725;--nav-panel:#1c2638;--nav-text:#c5cfe0;--nav-muted:#acb8cc;--nav-active:#2a3449;--nav-top:#fff;--up:#ff8192;--down:#65d1af;--up-bg:#412b37;--down-bg:#203b38;--blue:#9ebcff;--blue-bg:#253b62;--teal:#72dbd0;--teal-bg:#243f43;--amber:#f6c978;--amber-bg:#453920;--chart-line:#354154;--chart-grid:#303b4d;--chart-info:#172031;--yellow-line:#edbd65;--purple-line:#c0a5fb;--shadow:0 2px 8px #0002;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
@@ -1957,20 +1957,20 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
   function projectHead(title,description){return pageHead('FACTORLAB · DOCUMENT TO VALIDATION',title,description,`${source('README.md','源代码与复算方法')} ${route('lab',local?'打开文档工作台':'本地运行方式','code')}`);}
   function overview(){
     const baseline=B.baseline,groups=A.experiment.groups,momentum=groups.find(x=>x.name==='二十日动量');
-    return projectHead('金融文档因子研究工作台','从公开文档证据到时点计算与跨批验证，连同行情、公式和策略观察放在同一工作空间。')+
-      `<div class="research-hero"><div><span class="eyebrow">EVIDENCE BEFORE CONCLUSIONS</span><h2>让每一项因子，都能回到它的原始依据</h2><p>以财报和研报验证信息提取，以合成面板检验计算流程。公开归档保留公式、来源、负结果和可复算产物。</p><div class="row-actions space">${route('annual','核对微软财报','file')}${route('definitions','查看研报证据','layers')}${route('experiment','检查重复实验','activity')}</div></div><div class="hero-fact"><strong>${integer(recordCount)}</strong><span>年度财报比率观察</span><small>${B.audit.merged.ratios.length} 种比率 · ${B.audit.sources.length} 份公开年报</small></div></div>`+
+    return projectHead('金融文档因子研究与投研工作台','自主实现文档解析、因子复核、时点验证和研究界面，统一查看原文证据、实验结果与历史行情。')+
+      `<div class="research-hero"><div><span class="eyebrow">DOCUMENTS · FACTORS · VALIDATION</span><h2>从金融文档提取研究线索，以可追溯证据验证因子</h2><p>围绕财务口径混用、信息提前使用和单批结果不稳定，实现文档读取、公式复核、披露时点对齐与跨批检验，并接入历史行情、选股和策略观察。</p><div class="row-actions space">${route('annual','核对微软财报','file')}${route('definitions','查看研报证据','layers')}${route('experiment','检查重复实验','activity')}${source('docs/项目介绍.md','项目介绍与简历版本')}</div></div><div class="hero-fact"><strong>${integer(recordCount)}</strong><span>年度财报比率观察</span><small>${B.audit.merged.ratios.length} 种比率 · ${B.audit.sources.length} 份公开年报</small></div></div>`+
       `<div class="space">${metrics([
         ['去重财报金额',integer(B.audit.merged.facts.length),'9 项跨报告重复金额全部一致'],
         ['研报原文定义',String(B.pdf.extractions.length),'15 页中文研报 · 记录页码和引文'],
         ['每批合成行情',integer(baseline.dataset.counts.market_rows),`${baseline.dataset.counts.financial_rows} 条财务发布事件`],
         ['独立复验批次',String(A.experiment.groups[0].panels),`每批 ${integer(A.experiment.permutations_per_panel)} 次资产序列置换`]
-      ])}</div><div class="layout-two space"><div class="stack">${panel('从文档到可复查的研究',timeline(),{sub:'既有因子研究引擎已接入工作台，本地版支持新文档上传和原有研究流程'})}
+      ])}</div><div class="layout-two space"><div class="stack">${panel('文档、因子与验证流程',timeline(),{sub:'研究引擎处理文档与时点计算，交互工作台连接证据、验证结果和行情工具'})}
       ${panel('已完成的证据与结果',`<div class="grid2">${[
         ['annual','财报与证据','21 项金额、5 种比率，逐项核对原表坐标','file'],
         ['definitions','研报定义定位','3 项定义保留逐字原文、页码和未确认公式','search'],
         ['experiment','跨批稳定性','固定原阈值，展示每一批和联合置换结果','activity'],
         ['forecast','多模型对照','MLP、岭回归、提升树与零收益基线','chart'],
-      ].map(([id,title,text,ico])=>`<button class="report-tile" type="button" data-go="${id}"><span class="report-tile-top"><span class="cover-dot blue">${icon(ico)}</span><span><strong>${title}</strong><small>${text}</small></span></span></button>`).join('')}</div>`,{sub:'这些结果来自仓库现有归档，界面只读取和呈现'})}</div><div class="stack">${panel('保留结论，也保留负结果',`<div class="callout info">二十日动量在新增 ${momentum.panels} 批中仅 ${momentum.passes} 批通过原阈值。七项经济候选均未达到归档实验的联合置换参照水平。</div><p class="fine space">MLP 在时间留出和独立面板中都没有降低预测误差。最好的平均 RMSE 来自零收益基线。合成结果不能外推为真实证券的收益能力。</p><div class="space">${source('examples/robustness/README.md','复验设计与局限')}</div><div class="space">${source('examples/forecast/README.md','预测实验与完整产物')}</div>`,{actions:pill('完整保留研究结论','teal')})}
+      ].map(([id,title,text,ico])=>`<button class="report-tile" type="button" data-go="${id}"><span class="report-tile-top"><span class="cover-dot blue">${icon(ico)}</span><span><strong>${title}</strong><small>${text}</small></span></span></button>`).join('')}</div>`,{sub:'公开年报核查、中文研报定位、合成面板复验与模型对照均保留原始产物'})}</div><div class="stack">${panel('实验结果与适用范围',`<div class="callout info">二十日动量在新增 ${momentum.panels} 批中仅 ${momentum.passes} 批通过原阈值。七项经济候选均未达到归档实验的联合置换参照水平。</div><p class="fine space">MLP 在时间留出和独立面板中都没有降低预测误差。平均 RMSE 最低者为零收益基线。上述结果来自固定生成机制的合成面板，年度财报案例和历史行情工具分别保留各自证据范围。</p><div class="space">${source('examples/robustness/README.md','复验设计与局限')}</div><div class="space">${source('examples/forecast/README.md','预测实验与完整产物')}</div>`,{actions:pill('完整实验归档','teal')})}
       ${panel('当前工作空间',`${C.list([
         ['访问方式',local?'本机 Python 服务，可上传并重新计算':'GitHub Pages 静态展示'],
         ['研究证据','公开文档与已归档实验'],
