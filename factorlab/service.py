@@ -433,7 +433,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(content)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        archived_page = urlsplit(self.path).path == "/evidence.html"
+        inline = " 'unsafe-inline'" if archived_page else ""
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'" + inline + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'")
         if download:
             self.send_header("Content-Disposition", 'attachment; filename="' + download + '"')
         self.end_headers()
@@ -471,6 +473,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, sample["statements"])
             elif path in ("/", "/index.html", "/app.js", "/annual.js", "/styles.css", "/research.css",
                           "/forecast.js", "/forecast.css",
+                          "/workbench.html", "/workbench.js", "/workbench.css", "/evidence.html", "/embed.js", "/embed.css",
                           "/templates/annual.html", "/templates/market.csv", "/templates/financial.csv", "/templates/report.md"):
                 file = WEB_ROOT / ("index.html" if path == "/" else path.lstrip("/"))
                 mime = {".js": "text/javascript", ".css": "text/css", ".html": "text/html"}.get(file.suffix, mimetypes.guess_type(file.name)[0] or "text/plain")
@@ -527,7 +530,7 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8791)
     args = parser.parse_args(argv)
     with make_server(port=args.port) as server:
-        print(f"因子研究台 http://127.0.0.1:{server.server_port}", flush=True)
+        print(f"金融文档因子研究工作台 http://127.0.0.1:{server.server_port}/workbench.html", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -48,7 +48,10 @@ class PublishedEvidenceTests(unittest.TestCase):
         obj, _ = json.JSONDecoder().raw_decode(review.split("window.researchArchive=", 1)[1])
         self.assertEqual(obj["forecast"], read("examples/forecast/study.json"))
         self.assertEqual(obj["ablation"], read("examples/forecast/ablation.json"))
-        self.assertIn('id="forecast"', review)
+        archive_page = (ROOT / "docs/evidence.html").read_text(encoding="utf-8")
+        self.assertIn('id="forecast"', archive_page)
+        archived, _ = json.JSONDecoder().raw_decode(archive_page.split("window.researchArchive=", 1)[1])
+        self.assertEqual(archived["forecast"], obj["forecast"])
 
     def test_separate_recalculation_of_the_main_comparison(self):
         frame = pd.read_csv(ROOT / "examples/forecast/predictions.csv.gz")

@@ -1,0 +1,37 @@
+{
+  "yield": {
+    "label": "中债国债收益率曲线",
+    "page": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/showHistory?locale=zh_CN",
+    "unit": "percentage points",
+    "from": "2023-01-03",
+    "to": "2026-12-22",
+    "observations": 990,
+    "queries": [
+      {
+        "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate=2023-01-01&endDate=2023-12-31&gjqx=0&qxId=hzsylqx&locale=zh_CN",
+        "count": 250
+      },
+      {
+        "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate=2024-01-01&endDate=2024-12-31&gjqx=0&qxId=hzsylqx&locale=zh_CN",
+        "count": 251
+      },
+      {
+        "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate=2025-01-01&endDate=2025-12-31&gjqx=0&qxId=hzsylqx&locale=zh_CN",
+        "count": 248
+      },
+      {
+        "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate=2026-01-01&endDate=2026-12-22&gjqx=0&qxId=hzsylqx&locale=zh_CN",
+        "count": 241
+      }
+    ]
+  },
+  "market": {
+    "label": "新浪财经公开K线",
+    "page": "https://finance.sina.com.cn/stock/",
+    "count": 20,
+    "latest": "2026-12-22",
+    "frequency": "daily and limited five-minute bars",
+    "adjustment": "provider default, adjustment state not independently verified"
+  },
+  "checked_utc": "2026-12-23T12:01:45+00:00"
+}

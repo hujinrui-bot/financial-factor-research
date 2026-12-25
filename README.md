@@ -1,4 +1,10 @@
-# 金融文档因子挖掘与多模型收益预测
+# 金融文档因子挖掘与可追溯验证工作台
+
+[打开整合后的研究工作台](https://hujinrui-bot.github.io/financial-factor-research/) · [原版研究归档与训练回放](https://hujinrui-bot.github.io/financial-factor-research/evidence.html) · [整合设计与运行边界](docs/工作台整合说明.md)
+
+工作台把原有财报透视、研报证据、时点因子验证、20 批复验与模型对照放进统一导航，并增加历史行情、公式编辑、选股、曲线利差与研究笔记。核心实验与归档结论保持原样。公开站点可直接查看证据和使用浏览器历史数据工具，新文档上传和 Python 计算使用本机服务。界面参考 CowBuddy 产品介绍，自主实现，未连接 CowBuddy 官方客户端。
+
+本地运行后打开 `http://127.0.0.1:8791/workbench.html`，或双击仓库根目录的 `Open-Workbench.bat`。原本机工具仍保留在 `/index.html`。构建整套公开页和本机界面使用 `python scripts/build_workbench.py`，原只读归档由 `python scripts/build_review.py` 生成到 `docs/evidence.html`。
 
 **研究问题：如何把财报和研报里的描述变成可复核的指标？把多个指标交给非线性模型，能否比简单模型更准确地预测未来五期收益？**
 
@@ -47,13 +53,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -X utf8 -m factorlab.service --port 8791
 ```
 
-打开 http://127.0.0.1:8791 。其他系统可在激活独立环境后运行 `python -m factorlab.service --port 8791`。服务仅本机访问。公开审阅页只展示归档结果，不接收上传；本机可上传新报告、修改公式、校验两张表、保存复核稿、运行研究和下载产物。
+打开 http://127.0.0.1:8791/workbench.html 。其他系统可在激活独立环境后运行 `python -m factorlab.service --port 8791`。服务仅本机访问。公开页展示研究归档，行情 CSV 可在浏览器内处理；新文档提取、面板验证和 Python 训练使用本机服务。
 
 - 新财报：上传有明确年度、金额单位及报表科目的 UTF-8 静态 HTML。表格识别依据为科目组合而非文件名或固定表号。查看同一比率的年度变化和单元格证据。
 - 新研报：上传带文字层的 PDF、Word、Markdown 或文本。表格、标题和段落抽取均为确定性规则。网页不向外部模型发送文件。[抽取评测设计](docs/抽取评测设计.md)
 - 新面板：上传自己的行情和单季度财务 CSV，或生成独立标注的合成面板。手工补写或修改的公式、财报派生规则与原文显式公式分别记录。
 - 新训练：选好面板，在“模型训练”区点击“训练并比较”。这是一套固定的七因子研究协议，独立于人工复核的单因子任务。只用所选面板做时间留出，保留训练曲线和可下载的权重、预测及指标。
-- 审阅页在 `docs/index.html`，断网可打开。生成命令：`python scripts/build_review.py`。下面命令默认在激活独立环境后执行。
+- 工作台在 `docs/index.html`，原审阅档案在 `docs/evidence.html`，两者断网可打开。统一生成命令为 `python scripts/build_workbench.py`。下面命令默认在激活独立环境后执行。
 
 ## 研究问题与设计
 

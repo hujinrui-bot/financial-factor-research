@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="金融文档因子挖掘与可追溯验证，整合财报证据、研报定义、时点计算、重复实验及行情研究。">
+  <link rel="icon" href="data:,">
+  <title>FactorLab · 金融文档因子研究工作台</title>
+  <link rel="stylesheet" href="/workbench.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到当前页面</a>
+  <div class="workspace">
+    <aside id="sidebar" class="sidebar" aria-label="工作台侧栏">
+      <button class="brand" data-go="overview" type="button" aria-label="FactorLab 研究总览">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 9c3.4.8 4.2 3.6 6.2 5.1L16 10l4.8 4.1c2-1.5 2.8-4.3 6.2-5.1M8 15l1.7 6.6L16 25l6.3-3.4L24 15M11.5 19l2.6.5m3.8 0 2.6-.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><strong>FactorLab</strong><small>文档 · 因子 · 验证</small></span>
+      </button>
+      <div class="suite-label"><span class="suite-mark"></span><span>个人研究空间</span><span class="suite-num">01</span></div>
+      <nav class="navigation" id="navigation" aria-label="工作台功能"></nav>
+      <div class="sidebar-foot">
+        <button id="theme-button" class="sidebar-foot-action" type="button" aria-label="切换配色"></button>
+        <div class="local-foot"><span class="local-dot"></span><span><strong>本地工作区</strong><small id="connection-text">离线快照</small></span><span class="version">V0.1</span></div>
+      </div>
+    </aside>
+    <div class="body-pane">
+      <header class="topbar">
+        <div class="breadcrumbs"><button class="icon-button mobile-menu" type="button" id="mobile-menu" aria-label="展开导航" aria-controls="sidebar" aria-expanded="false"></button><span class="crumb-root">工作台</span><span class="crumb-cut">/</span><span id="crumb" class="crumb"></span></div>
+        <div class="top-actions">
+          <button id="search-button" class="global-search" type="button"><span id="search-icon"></span><span>搜索标的、因子或功能</span><kbd>Ctrl K</kbd></button>
+          <button id="status-button" class="button plain status-button" type="button" data-go="python"><span class="status-dot"></span><span>运行模式</span></button>
+          <button id="header-import" class="button secondary" type="button"></button>
+        </div>
+      </header>
+      <main id="content" tabindex="-1"></main>
+      <footer class="workspace-footer"><div><span class="status-dot"></span><span id="footer-status">已加载研究归档</span></div><div><span>研究与验证用途</span><span class="footer-sep"></span><span>FactorLab Workbench</span></div></footer>
+    </div>
+  </div>
+  <div id="mobile-overlay" class="mobile-overlay" hidden></div>
+  <dialog id="global-dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <noscript><div class="noscript">请启用浏览器 JavaScript 以打开本地投研工作台。</div></noscript>
+  <script src="/workbench.js" defer></script>
+</body>
+</html>

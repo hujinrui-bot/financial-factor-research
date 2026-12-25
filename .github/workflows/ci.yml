@@ -17,4 +17,10 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test workbench/tests/engine.test.cjs
+      - run: python scripts/build_workbench.py
+      - run: git diff --exit-code -- docs/index.html docs/evidence.html web/workbench.html web/workbench.js web/workbench.css web/evidence.html
       - run: python -m factorlab demo --output runs/ci --days 140 --assets 10

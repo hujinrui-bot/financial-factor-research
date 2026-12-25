@@ -13,7 +13,7 @@ def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
 
 
-def main():
+def main(output=None):
     annual = load_document(ROOT/"web/templates/annual.html")["statements"]
     study = json.loads(read("examples/robustness/replications.json"))
     pdf = json.loads(read("examples/extraction_benchmark/real_pdf/benchmark.json"))["extractions"]
@@ -77,7 +77,10 @@ window.researchArchive=""" + data + ";\n" + read("web/annual.js") + "\n" + read(
 Forecast.show($("forecast"), window.researchArchive.forecast, window.researchArchive.ablation);
 </script></html>
 """
-    (ROOT/"docs/index.html").write_text(page, encoding="utf-8", newline="\n")
+    destination = Path(output) if output is not None else ROOT / "docs/evidence.html"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    page = "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
+    destination.write_text(page, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

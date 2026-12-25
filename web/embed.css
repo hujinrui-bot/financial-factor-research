@@ -1,0 +1,4 @@
+.workbench-embedded .sidebar { display: none; }
+.workbench-embedded main { margin-left: 0; padding: 20px; max-width: none; }
+.workbench-embedded .page-header { padding-bottom: 12px; }
+.workbench-embedded #annual { scroll-margin-top: 12px; }
