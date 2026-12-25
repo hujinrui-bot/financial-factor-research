@@ -4,6 +4,10 @@
 
 [在线工作台](https://hujinrui-bot.github.io/financial-factor-research/) · [完整实验归档](https://hujinrui-bot.github.io/financial-factor-research/evidence.html) · [项目介绍与简历版本](docs/项目介绍.md) · [研究引擎与复算](docs/research-engine.md) · [本地使用](docs/实际使用与核查.md)
 
+[English showcase](https://hujinrui-bot.github.io/financial-factor-research/en.html) · [English project description](docs/PROJECT.en.md)
+
+英文展示覆盖研究概述、财报证据、研报定义、跨批复验、模型对照、复算说明及交互行情快照；扩展操作工具和原实验归档保留中文界面。页面顶部可切换语言，两个版本读取同一份原始证据与实验数据。
+
 ## 项目概述
 
 金融文档中的科目、公式和交易规则经常混合出现。金额口径用错、财报在披露前进入计算，或只凭一次回测筛选因子，都会影响研究结论。FactorLab 围绕这些问题实现文档读取、候选分类、逐字证据定位、公式复核、时点计算和跨批验证，并把这些步骤接入可操作的研究工作台。

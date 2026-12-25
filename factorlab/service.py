@@ -473,7 +473,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, sample["statements"])
             elif path in ("/", "/index.html", "/app.js", "/annual.js", "/styles.css", "/research.css",
                           "/forecast.js", "/forecast.css",
-                          "/workbench.html", "/workbench.js", "/workbench.css", "/evidence.html", "/embed.js", "/embed.css",
+                          "/workbench.html", "/workbench.js", "/workbench-en.html", "/workbench-en.js", "/workbench.css", "/evidence.html", "/embed.js", "/embed.css",
                           "/templates/annual.html", "/templates/market.csv", "/templates/financial.csv", "/templates/report.md"):
                 file = WEB_ROOT / ("index.html" if path == "/" else path.lstrip("/"))
                 mime = {".js": "text/javascript", ".css": "text/css", ".html": "text/html"}.get(file.suffix, mimetypes.guess_type(file.name)[0] or "text/plain")

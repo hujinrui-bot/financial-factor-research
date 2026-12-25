@@ -94,6 +94,7 @@
   function setTheme(theme){state.theme=theme==='dark'?'dark':'light';document.documentElement.dataset.theme=state.theme;$('#theme-button').innerHTML=icon(state.theme==='dark'?'sun':'moon')+(state.theme==='dark'?'浅色模式':'深色模式');}
   function menu(open){$('#sidebar').classList.toggle('open',open);$('#mobile-overlay').hidden=!open;$('#mobile-menu').setAttribute('aria-expanded',String(open));}
   function drawNav(){
+    $('#language-switch').href=(root.CBEnvironment?.mode==='local'?'workbench-en.html':'en.html')+'#'+state.route;
     $('#navigation').innerHTML=nav.map(([name,links])=>`<div><div class="nav-group-label">${esc(name)}</div>${links.map(([k,l,i,code])=>`<button type="button" class="nav-entry" data-go="${a(k)}" ${state.route===k?'aria-current="page"':''}>${icon(i)}<span>${esc(l)}</span>${code?`<span class="nav-code">${esc(code)}</span>`:''}</button>`).join('')}</div>`).join('');
     $('#crumb').textContent=routeNames[state.route];
     $('#connection-text').textContent=root.CBEnvironment?.mode==='local'?'本机研究服务':'公开研究归档';

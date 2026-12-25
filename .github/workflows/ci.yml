@@ -22,5 +22,5 @@ jobs:
           node-version: '22'
       - run: node --test workbench/tests/engine.test.cjs
       - run: python scripts/build_workbench.py
-      - run: git diff --exit-code -- docs/index.html docs/evidence.html web/workbench.html web/workbench.js web/workbench.css web/evidence.html
+      - run: git diff --exit-code -- docs/index.html docs/en.html docs/evidence.html web/workbench.html web/workbench.js web/workbench-en.html web/workbench-en.js web/workbench.css web/evidence.html
       - run: python -m factorlab demo --output runs/ci --days 140 --assets 10

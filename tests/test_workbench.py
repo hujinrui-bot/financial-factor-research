@@ -17,6 +17,22 @@ def json_variable(page, name):
 
 
 class WorkbenchPublicationTests(unittest.TestCase):
+    def test_english_edition_uses_identical_evidence_and_has_portable_language_entry(self):
+        chinese = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        english = (ROOT / "docs/en.html").read_text(encoding="utf-8")
+        for variable in ("window.researchArchive", "window.CBEvidence", "window.CBSnapshot"):
+            with self.subTest(variable=variable):
+                self.assertEqual(json_variable(chinese, variable), json_variable(english, variable))
+        tree = html.fromstring(english)
+        self.assertEqual(tree.get("lang"), "en")
+        self.assertFalse(tree.xpath('//script[@src]'))
+        self.assertFalse(tree.xpath('//link[@rel="stylesheet"]'))
+        self.assertEqual(tree.xpath('//*[@id="language-switch"]/@href'), ["index.html"])
+        self.assertEqual(html.fromstring(chinese).xpath('//*[@id="language-switch"]/@href'), ["en.html"])
+        self.assertIsNone(re.search(r"[A-Za-z]:[/\\]Users[/\\]", english))
+        self.assertNotIn("/* INLINED_", english)
+        self.assertEqual(json_variable(english, "window.CBEnvironment")["language"], "en")
+
     def test_public_desk_keeps_original_evidence_and_exact_archived_experiments(self):
         page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
         archive = json_variable(page, "window.researchArchive")
@@ -72,6 +88,8 @@ class WorkbenchPublicationTests(unittest.TestCase):
             try:
                 for path, mime in (("/workbench.html", "text/html"),
                                    ("/workbench.js", "text/javascript"),
+                                   ("/workbench-en.html", "text/html"),
+                                   ("/workbench-en.js", "text/javascript"),
                                    ("/workbench.css", "text/css"),
                                    ("/evidence.html", "text/html"),
                                    ("/index.html?embed=1", "text/html"),
@@ -89,6 +107,16 @@ class WorkbenchPublicationTests(unittest.TestCase):
                             self.assertGreater(len(content), 20)
                             if path == "/workbench.js":
                                 self.assertEqual(json_variable(content.decode(), "window.CBEnvironment")["mode"], "local")
+                            if path == "/workbench-en.html":
+                                english_tree = html.fromstring(content.decode())
+                                self.assertEqual(english_tree.get("lang"), "en")
+                                self.assertEqual(english_tree.xpath('//script/@src'), ["/workbench-en.js"])
+                                self.assertFalse(english_tree.xpath('//script[not(@src)]'))
+                                self.assertNotIn("'unsafe-inline'", response.getheader("Content-Security-Policy").split("script-src", 1)[1].split(";", 1)[0])
+                            if path == "/workbench-en.js":
+                                environment = json_variable(content.decode(), "window.CBEnvironment")
+                                self.assertEqual(environment["mode"], "local")
+                                self.assertEqual(environment["language"], "en")
                             if path == "/index.html?embed=1":
                                 self.assertIn("frame-ancestors 'self'", response.getheader("Content-Security-Policy"))
                             if path == "/api/state":

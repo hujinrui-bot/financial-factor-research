@@ -52,25 +52,31 @@ def build():
     prelude += "window.researchArchive=" + inline_json(original) + ";\n"
     prelude += "window.CBEvidence=" + inline_json(extra) + ";\n"
     editions = (
-        ("public", ROOT / "docs/index.html", "evidence.html"),
-        ("local", ROOT / "web/workbench.html", "/evidence.html"),
+        ("public", "zh-CN", ROOT / "docs/index.html", "evidence.html"),
+        ("local", "zh-CN", ROOT / "web/workbench.html", "/evidence.html"),
+        ("public", "en", ROOT / "docs/en.html", "evidence.html"),
+        ("local", "en", ROOT / "web/workbench-en.html", "/evidence.html"),
     )
-    for mode, destination, evidence_url in editions:
-        environment = {"mode": mode, "evidenceUrl": evidence_url, "defaultRoute": "overview"}
+    for mode, language, destination, evidence_url in editions:
+        environment = {"mode": mode, "language": language, "evidenceUrl": evidence_url, "defaultRoute": "overview"}
         environment["labUrl"] = "/index.html?embed=1" if mode == "local" else None
-        script = "window.CBEnvironment=" + inline_json(environment) + ";\n" + prelude + modules + "\nwindow.CB.start();\n"
+        english = language == "en"
+        edition_shell = (source / "shell-en.html").read_text(encoding="utf-8") if english else shell
+        edition_modules = (source / "english.js").read_text(encoding="utf-8") if english else modules + "\nwindow.CB.start();\n"
+        script = "window.CBEnvironment=" + inline_json(environment) + ";\n" + prelude + edition_modules
         if mode == "public":
-            rendered = shell.replace("/* INLINED_STYLE */", style, 1).replace("/* INLINED_JS */", script, 1)
+            rendered = edition_shell.replace("/* INLINED_STYLE */", style, 1).replace("/* INLINED_JS */", script, 1)
         else:
-            rendered = shell.replace('<style>/* INLINED_STYLE */</style>', '<link rel="stylesheet" href="/workbench.css">', 1)
-            rendered = rendered.replace('<script>/* INLINED_JS */</script>', '<script src="/workbench.js" defer></script>', 1)
+            script_name = "workbench-en.js" if english else "workbench.js"
+            rendered = edition_shell.replace('<style>/* INLINED_STYLE */</style>', '<link rel="stylesheet" href="/workbench.css">', 1)
+            rendered = rendered.replace('<script>/* INLINED_JS */</script>', f'<script src="/{script_name}" defer></script>', 1)
             (ROOT / "web/workbench.css").write_text(style, encoding="utf-8", newline="\n")
-            (ROOT / "web/workbench.js").write_text(script, encoding="utf-8", newline="\n")
+            (ROOT / "web" / script_name).write_text(script, encoding="utf-8", newline="\n")
         if "/* INLINED_" in rendered or "<!-- SESSION -->" in rendered:
             raise ValueError("An incomplete workbench bundle cannot be published")
         destination.write_text(rendered, encoding="utf-8", newline="\n")
     (ROOT / "web/evidence.html").write_text(evidence, encoding="utf-8", newline="\n")
-    print("Built docs/index.html, docs/evidence.html and the local /workbench.html edition.")
+    print("Built Chinese and English public/local showcases and the original evidence archive.")
 
 
 if __name__ == "__main__":
