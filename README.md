@@ -2,6 +2,8 @@
 
 将财报与研报中的研究线索转为可复核的因子定义，按照信息披露时点完成计算和验证，并通过统一界面查看原文证据、实验结果与历史行情。
 
+FactorLab 以金融作为受控领域案例，展示一套面向 Artificial Intelligence for Science 的可迁移研究方法：把领域材料转为有来源的表示，显式处理观测可用时间，使用基线、消融、独立面板和重复置换检验泛化，并保留缺失值、失败结果和公式待确认状态。页面中的金融结果不被表述为实盘预测能力；可迁移对象是证据链与计算实验契约。
+
 [在线工作台](https://hujinrui-bot.github.io/financial-factor-research/) · [完整实验归档](https://hujinrui-bot.github.io/financial-factor-research/evidence.html) · [项目介绍与简历版本](docs/项目介绍.md) · [研究引擎与复算](docs/research-engine.md) · [本地使用](docs/实际使用与核查.md)
 
 [English showcase](https://hujinrui-bot.github.io/financial-factor-research/en.html) · [English project description](docs/PROJECT.en.md)

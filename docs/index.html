@@ -58,6 +58,7 @@ h2{font-size:16px;font-weight:750}h3{font-size:14px;font-weight:720}
 .evidence-quote{margin:12px 0;padding:12px 14px;border-left:3px solid var(--blue);background:var(--subtle);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
 .mono.fine{overflow-wrap:anywhere}.lab-frame-panel{overflow:hidden}.lab-frame{display:block;width:100%;height:1240px;border:0;background:var(--surface)}
 .panel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .navigation{gap:7px}.sidebar .nav-entry{min-height:31px;margin:1px 0}
+.science-card{min-height:170px}.science-card .step-no{width:30px;height:24px}.plain-list{margin:0;padding-left:19px;display:grid;gap:7px;color:var(--muted);font-size:12px;line-height:1.7}.data-ledger{max-height:620px;overflow:auto}.data-ledger table{min-width:920px}.data-ledger th{position:sticky;top:0;background:var(--surface);z-index:1}
 @media(max-width:600px){.research-hero{padding:18px 15px;gap:12px;align-items:flex-start}.hero-fact{min-width:92px;padding-left:12px}.hero-fact strong{font-size:38px}.hero-fact small{display:none}.research-hero .row-actions{gap:5px}.lab-frame{height:1420px}}
 .english-edition{font-family:Inter,"Segoe UI",Arial,sans-serif}
 .english-edition .brand{text-decoration:none}.english-edition .brand small{font-size:9px}
@@ -829,7 +830,8 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
     upper:'<path d="m6 15 6-6 6 6"/>',lower:'<path d="m6 9 6 6 6-6"/>',cube:'<path d="m12 3 8 5v8l-8 5-8-5V8zm0 9 8-4m-8 4-8-4m8 4v9"/>',note:'<path d="M7 21H4V4h13v5m-9 3 8-8 4 4-8 8-5 1z"/>',trash:'<path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14m-8 4v6m4-6v6"/>'
   };
   const icon=(name,cls='')=>`<svg aria-hidden="true" class="icon ${esc(cls)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[name]||icons.file}</svg>`;
-  const nav=[['证据与验证', [['overview','研究总览','layers'],['annual','财报与原始证据','file'],['definitions','研报定义定位','search'],['experiment','跨批复验','activity'],['forecast','模型训练对照','chart'],['lab','文档提取与复核','code']]],
+  const nav=[['科学 AI 研究', [['overview','研究总览','layers'],['science','科学 AI 方法','spark'],['data','原始数据浏览','database']]],
+    ['证据与验证', [['annual','财报与原始证据','file'],['definitions','研报定义定位','search'],['experiment','跨批复验','activity'],['forecast','模型训练对照','chart'],['lab','文档提取与复核','code']]],
     ['市场', [['quotes','行情报价','quotes','行情'],['candles','行情 K 线','candles'],['charts','图表工坊','cube'],['news','市场资讯','news']]],
     ['策略研究',[['screen','选股与回测','filter'],['formula','公式 IDE','code'],['factors','研报因子','layers'],['analysis','AI 智能分析','spark']]],
     ['投研协作',[['chat','投研对话','chat'],['bots','投研机器人','bot'],['python','Python 环境','python']]]];
@@ -1952,7 +1954,7 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
 ;
 (function(root){
   'use strict';
-  const C=root.CB,{E,D,state,$,esc,icon,btn,pill,panel,pageHead,tabs,metrics,fmt,plain,register,action}=C;
+  const C=root.CB,{E,D,state,$,esc,icon,btn,pill,panel,pageHead,tabs,metrics,fmt,plain,register,action,download}=C;
   const A=root.researchArchive,B=root.CBEvidence,env=root.CBEnvironment;
   const repo=B.source_repository;
   const local=env.mode==='local';
@@ -1976,8 +1978,8 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
   function projectHead(title,description){return pageHead('FACTORLAB · DOCUMENT TO VALIDATION',title,description,`${source('README.md','源代码与复算方法')} ${route('lab',local?'打开文档工作台':'本地运行方式','code')}`);}
   function overview(){
     const baseline=B.baseline,groups=A.experiment.groups,momentum=groups.find(x=>x.name==='二十日动量');
-    return projectHead('金融文档因子研究与投研工作台','自主实现文档解析、因子复核、时点验证和研究界面，统一查看原文证据、实验结果与历史行情。')+
-      `<div class="research-hero"><div><span class="eyebrow">DOCUMENTS · FACTORS · VALIDATION</span><h2>从金融文档提取研究线索，以可追溯证据验证因子</h2><p>围绕财务口径混用、信息提前使用和单批结果不稳定，实现文档读取、公式复核、披露时点对齐与跨批检验，并接入历史行情、选股和策略观察。</p><div class="row-actions space">${route('annual','核对微软财报','file')}${route('definitions','查看研报证据','layers')}${route('experiment','检查重复实验','activity')}${source('docs/项目介绍.md','项目介绍与简历版本')}</div></div><div class="hero-fact"><strong>${integer(recordCount)}</strong><span>年度财报比率观察</span><small>${B.audit.merged.ratios.length} 种比率 · ${B.audit.sources.length} 份公开年报</small></div></div>`+
+    return projectHead('面向科学 AI 的可追溯研究系统','以金融作为受控实验场，验证如何把领域知识、时间约束和模型比较组织成可复核的计算实验。')+
+      `<div class="research-hero"><div><span class="eyebrow">SCIENTIFIC AI · EVIDENCE · VALIDATION</span><h2>把领域问题变成可验证、可复现、可追溯的计算实验</h2><p>FactorLab 不把金融结果包装成预测产品，而是研究一套可迁移的科学 AI 工作流：从原始文档和测量单位出发，构造有来源的表示，按信息可用时点计算，在时间留出、独立面板和重复置换下检验模型是否学到可推广规律。</p><div class="row-actions space">${route('science','查看科学 AI 方法','spark')}${route('data','浏览原始数据','database')}${route('experiment','检查重复实验','activity')}${source('docs/项目介绍.md','完整研究说明')}</div></div><div class="hero-fact"><strong>${integer(recordCount)}</strong><span>可核查的年度观察</span><small>${B.audit.merged.ratios.length} 种规则派生比率 · ${B.audit.sources.length} 份公开年报</small></div></div>`+
       `<div class="space">${metrics([
         ['去重财报金额',integer(B.audit.merged.facts.length),'9 项跨报告重复金额全部一致'],
         ['研报原文定义',String(B.pdf.extractions.length),'15 页中文研报 · 记录页码和引文'],
@@ -1990,6 +1992,7 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
         ['experiment','跨批稳定性','固定原阈值，展示每一批和联合置换结果','activity'],
         ['forecast','多模型对照','MLP、岭回归、提升树与零收益基线','chart'],
       ].map(([id,title,text,ico])=>`<button class="report-tile" type="button" data-go="${id}"><span class="report-tile-top"><span class="cover-dot blue">${icon(ico)}</span><span><strong>${title}</strong><small>${text}</small></span></span></button>`).join('')}</div>`,{sub:'公开年报核查、中文研报定位、合成面板复验与模型对照均保留原始产物'})}</div><div class="stack">${panel('实验结果与适用范围',`<div class="callout info">二十日动量在新增 ${momentum.panels} 批中仅 ${momentum.passes} 批通过原阈值。七项经济候选均未达到归档实验的联合置换参照水平。</div><p class="fine space">MLP 在时间留出和独立面板中都没有降低预测误差。平均 RMSE 最低者为零收益基线。上述结果来自固定生成机制的合成面板，年度财报案例和历史行情工具分别保留各自证据范围。</p><div class="space">${source('examples/robustness/README.md','复验设计与局限')}</div><div class="space">${source('examples/forecast/README.md','预测实验与完整产物')}</div>`,{actions:pill('完整实验归档','teal')})}
+      ${panel('为什么这属于科学 AI 方法',`<div class="callout info">金融只是验证场景。系统真正检验的是：如何从带有口径差异的领域材料构造表示，如何保证训练时只看到当时可获得的信息，以及如何用基线、消融和跨样本复验区分规律与噪声。</div><p class="fine space">这套流程可迁移到科学仪器时序、实验条件优化或自主观测：把财报科目替换为科学测量，把发布时点替换为观测可用时间，把收益标签替换为待预测的实验结果。</p><div class="row-actions space">${route('science','查看问题形式化','spark')}${route('lab','打开本地复现实验','code')}</div>`,{sub:'金融数据用于展示方法边界，不构成实盘策略或金融建议'})}
       ${panel('当前工作空间',`${C.list([
         ['访问方式',local?'本机 Python 服务，可上传并重新计算':'GitHub Pages 静态展示'],
         ['研究证据','公开文档与已归档实验'],
@@ -1997,6 +2000,32 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
         ['策略观察','历史价格和收益率演示'],
       ])}<div class="row-actions space">${route('quotes','打开行情','quotes')}${route('screen','安全公式选股','filter')}</div><p class="footnote">行情切片和合成面板互相独立。工作台为自主实现，界面参考 CowBuddy 产品介绍，未连接其官方客户端。</p>`)}</div></div>`;
   }
+
+  function science(){
+    const cards=[
+      ['01','问题形式化','把“因子是否有效”拆成可检验的表示、标签、可用时间和评价指标。科学问题也需要先定义测量对象、观测窗口与失败条件。'],
+      ['02','证据与表示','保留原始文档、单位、表格坐标和文本页码；把显式定义与规则派生量分开，避免未经确认的公式进入模型。'],
+      ['03','时间与泄漏控制','按照 published_at ≤ signal timestamp 合并信息，冻结训练集的标准化参数，剔除跨训练、验证和测试边界的未来标签。'],
+      ['04','模型与基线','同一输入、切分和评价口径下比较零收益、岭回归、提升树与 MLP；模型复杂度不能替代样本外证据。'],
+      ['05','重复与不确定性','固定原阈值重复 20 批，每批 1,999 次资产序列置换，并保留未通过结果；区分单批显著、跨批稳定和联合参照。'],
+      ['06','向科学场景迁移','把金融因子替换为仪器测量，把披露时点替换为观测可用时间，把收益标签替换为实验结果，仍可使用同一验证骨架。'],
+    ];
+    return projectHead('科学 AI 方法与迁移边界','这是一套以金融为实验场的可复现计算研究流程，重点是如何获得可信证据，而不是宣传金融预测能力。')+
+      `<div class="callout info space"><strong>给 AIS 导师看的核心贡献：</strong>系统把领域文档、数据可用性、受限计算、模型对照和失败结果连接成一个可检查的实验链条。金融是输入数据的来源，方法本身面向更广泛的科学计算问题。</div>`+
+      `<div class="grid3">${cards.map(([n,t,d])=>`<article class="factor-item science-card"><span class="step-no">${n}</span><h3 class="space">${t}</h3><p>${d}</p></article>`).join('')}</div>`+
+      `<div class="layout-two space"><div class="stack">${panel('一个可迁移的实验契约',`${C.list([['输入','带来源的领域观测与元数据'],['表示','受限公式或显式特征定义'],['可用性','观测/发布时间不晚于信号时间'],['切分','按时间或实验批次隔离'],['评价','基线、误差、相关性、稳定性'],['输出','原始证据、配置、权重、预测与失败原因']])}<p class="fine space">如果某一项不能被追溯，页面会把它标为缺失或待确认，而不是填入零值或生成看似完整的结论。</p>`)}</div><div class="stack">${panel('当前项目明确没有声称的内容',`<ul class="plain-list"><li>没有声称金融因子可以稳定预测真实市场或产生交易收益。</li><li>没有把合成数据实验称为真实科学测量或通用基准。</li><li>没有把页面中的本地模板称为已接入的大语言模型。</li><li>没有把一次通过阈值称为跨样本可复现规律。</li></ul>`,{sub:'把结论边界写清楚，是科学 AI 系统的一部分'})}${panel('下一步研究问题',`<p>在科学仪器的有噪声时序中，模型应直接采取动作，还是先追加一次有成本的观测？可以在固定观测预算下比较定时采样与不确定性驱动采样的漏检率、校准误差和信息增益。</p><div class="row-actions space">${route('forecast','查看现有模型对照','chart')}${route('lab','在本机替换为新数据','code')}</div>`)}</div></div>`;
+  }
+
+  function data(){
+    const ledger=B.audit.sources.flatMap(s=>s.statements.facts.map(f=>({...f,report:s.year,source_url:s.url,source_sha256:s.sha256})));
+    const fields=[...new Set(ledger.map(f=>f.field))];
+    const rows=ledger.map(f=>`<tr><td>${f.report}</td><td>${f.year}</td><td><strong>${esc(f.field)}</strong><br><small>${esc(f.label)}</small></td><td class="right">${fmt(f.value,0)}</td><td>${esc(String(f.raw))}</td><td>${f.table} / ${f.row} / ${f.column}</td><td>${C.outLink(f.source_url,'Official report')}</td></tr>`).join('');
+    return projectHead('原始数据浏览与数据契约','把财报事实、来源报告、原始字符串和表格坐标放在同一个可筛选、可导出的数据页中。')+
+      `${metrics([['原始报告记录',String(ledger.length),'两份年报各 15 项金额'],['去重事实',String(B.audit.merged.facts.length),'同一科目与财年合并'],['字段类型',String(fields.length),'收入、净利润、资产等'],['单位',B.audit.unit,'原始文件摘要中的单位']])}`+
+      `<div class="layout-two space"><div class="stack">${panel('财报事实账本',`<div class="row-actions space"><label class="inline-field">年度 ${selectYears(B.audit.merged.years)}</label><label class="inline-field">科目 ${selectFields(fields)}</label>${btn('导出全部 JSON','raw-data-export','','secondary','download')}</div><div class="table-wrap data-ledger"><table class="data-table" id="raw-facts-table"><thead><tr><th>报告</th><th>财年</th><th>字段 / 原文标签</th><th class="right">金额</th><th>原始字符串</th><th>表 / 行 / 列</th><th>来源</th></tr></thead><tbody>${rows}</tbody></table></div><p class="footnote">数值按原始摘要记录显示，单位为百万美元；原始字符串保留逗号、美元符号等格式差异。重复金额不删除，便于比较两份报告是否一致。</p>`,{sub:'每一行都能回到来源报告和原表坐标'})}${panel('派生比率全表',`<div class="table-wrap"><table class="data-table"><thead><tr><th>比率</th><th>表达式</th>${B.audit.merged.years.map(y=>`<th class="right">${y}</th>`).join('')}</tr></thead><tbody>${B.audit.merged.ratios.map(r=>`<tr><td><strong>${esc(r.name)}</strong></td><td><code>${esc(r.expression)}</code></td>${B.audit.merged.years.map(y=>`<td class="right">${E.num(r.annual_values[y])?fmt(r.annual_values[y]*100,2)+'%':'缺失'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,{sub:'缺失值显示为缺失，不转成零'})}</div><div class="stack">${panel('来源文件清单',B.audit.sources.map(s=>`<article class="factor-item"><div class="factor-item-head"><strong>Microsoft FY${s.year} annual report</strong>${pill(String(s.statements.facts.length)+' facts','blue')}</div><p class="space">${C.outLink(s.url,'打开官方报告')}</p><small class="mono fine">SHA-256: ${esc(s.sha256)}</small><p class="fine space">Tables used: ${esc(s.statements.tables_used.join(', '))}</p></article>`).join(''))}${panel('数据核查状态',metrics([['重复金额一致',B.audit.overlap.filter(x=>x.consistent).length+'/'+B.audit.overlap.length,'逐项比较'],['2022 资产字段','缺失','比率分母不补零'],['备考口径差异','已记录','2024 附注 88,308 vs 主表 88,136'],['下游训练使用','否','财报案例与合成训练分离']])+`<div class="row-actions space">${route('annual','回到财报证据','file')}${source('examples/annual_case/audit.json','下载原始审计 JSON')}</div>`)}</div></div>`;
+  }
+  function selectYears(years){return `<select class="field" data-ledger-filter="year"><option value="">全部年度</option>${years.map(y=>`<option value="${y}">${y}</option>`).join('')}</select>`;}
+  function selectFields(fields){return `<select class="field" data-ledger-filter="field"><option value="">全部科目</option>${fields.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('')}</select>`;}
 
   function annual(){
     const merged=B.audit.merged,ratios=merged.ratios,ratio=ratios[state.evidenceRatio]||ratios[0],year=Number(state.evidenceYear);
@@ -2045,7 +2074,7 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
       `<div class="grid2">${panel('文档与验证引擎',`${C.list([['实现','Python · factorlab.service'],['公式语言','lag / pct_change / rolling_mean / rank'],['发布时点','published_at ≤ signal timestamp'],['代码检查','规范生成代码与解释器逐值比对'],['持久化','SQLite 与独立运行产物目录'],['当前连接',local?'本机服务':'公开静态版']])}${route('lab','进入文档工作台','code')}`)}${panel('行情与界面工具',`${C.list([['实现','浏览器 JavaScript'],['公式语言','MA / EMA / REF / RSI / CROSS'],['行情日期',D.sources.market.latest],['收益率日期',D.sources.yield.to],['实时行情 / 外部 LLM','未接入'],['同步边界','两个公式契约不自动互相转换']])}${route('formula','打开行情公式','code')}`)}</div><div class="space">${panel('构建与复算',`<pre class="formula-chip">python scripts/build_workbench.py\npython -m unittest discover -s tests -v\nnode --test workbench/tests/engine.test.cjs</pre><p class="fine space">工作台源文件保存在 <code>workbench/src</code>，公开页由相同的源文件和归档构建。界面参考 CowBuddy 介绍资料，自主实现。原实验与代码历史在同一个仓库保留。</p>`)}</div>`;
   }
 
-  register('overview',overview);register('annual',annual);register('definitions',definitions);
+  register('overview',overview);register('science',science);register('data',data);register('annual',annual);register('definitions',definitions);
   register('experiment',experiment);register('forecast',forecast);register('lab',lab);register('python',environment);
   const nativeScreen=C.renderResearch;
   C.renderResearch=()=>projectHead('研报方法与历史观察','采用独立的历史数据与方法演示，原始文档证据和跨批统计结果可从研究导航核对。')+
@@ -2054,12 +2083,14 @@ window.CBEvidence={"audit":{"company":"微软","currency":"USD","unit":"百万�
   action('audit-year',v=>{E.check(B.audit.merged.years.includes(Number(v)),'未知财报年度');state.evidenceYear=Number(v);C.draw();});
   action('audit-batch',v=>{state.evidenceBatch=E.integer(v,'复验批次',0,A.experiment.runs.length-1);C.draw();});
   action('audit-model',v=>{E.check(['temporal','external'].includes(v),'未知模型样本');state.evidenceModelSample=v;C.draw();});
+  action('raw-data-export',()=>{const ledger=B.audit.sources.flatMap(s=>s.statements.facts.map(f=>({...f,report:s.year,source_url:s.url,source_sha256:s.sha256})));download('factorlab-financial-facts.json',JSON.stringify({unit:B.audit.unit,records:ledger,ratios:B.audit.merged.ratios,overlap:B.audit.overlap},null,2),'application/json');});
   action('audit-export',v=>{const r=B.audit.merged.ratios[Number(v)];C.download('factorlab-ratio-evidence.json',JSON.stringify({ratio:r,original_sources:B.audit.sources.map(x=>({year:x.year,url:x.url,sha256:x.sha256})),note:'年度文档描述值，未用于证券收益回测。'},null,2),'application/json');});
   action('definition-export',v=>{const r=B.pdf.extractions[Number(v)];C.download('factorlab-definition-evidence.json',JSON.stringify({...r,source:B.pdf.source_documents[0],expression:null},null,2),'application/json');});
   action('evidence-save',v=>{const r=B.pdf.extractions[Number(v)];if(!r)return;const card={...r,source_sha256:B.pdf.source_documents[0].source_sha256,expression:null};if(!state.evidenceLibrary.some(x=>x.name===r.name&&x.source_sha256===card.source_sha256)){state.evidenceLibrary.push(card);C.persist('evidence-library',state.evidenceLibrary);}C.draw();C.toast('逐字证据与来源摘要已存入当前浏览器。');});
   action('replication-export',()=>{C.download('factorlab-replication-'+A.experiment.runs[state.evidenceBatch].seed+'.json',JSON.stringify({evidence_mode:'synthetic',policy:A.experiment.policy,permutations:A.experiment.permutations_per_panel,run:A.experiment.runs[state.evidenceBatch]},null,2),'application/json');});
   action('audit-archive',v=>{C.dialog('完整归档与训练曲线',`<p class="fine">保留原有交互展示、训练曲线和全部逐批指标。</p><div class="row-actions space"><a class="button primary" href="${esc(env.evidenceUrl+'#'+v)}" target="_blank" rel="noopener">打开完整研究归档 ${icon('link')}</a>${source('examples/forecast/README.md','复算说明')}</div>`);});
   action('lab-refresh',async()=>{E.check(local,'请先启动本机研究服务');const response=await fetch('/api/state');if(!response.ok)throw new Error('本机研究服务未返回工作区状态');const result=await response.json();state.validationWorkspace=result;C.toast(`本机研究记录：${result.documents.length} 份文档、${result.reviews.length} 份复核稿、${result.jobs.length} 次任务。`);});
+  document.addEventListener('change',event=>{if(!event.target.dataset.ledgerFilter)return;const filters=Object.fromEntries([...document.querySelectorAll('[data-ledger-filter]')].map(x=>[x.dataset.ledgerFilter,x.value]));document.querySelectorAll('#raw-facts-table tbody tr').forEach(row=>{const cells=row.children;const match=(!filters.year||cells[1].textContent===filters.year)&&(!filters.field||cells[2].querySelector('strong')?.textContent===filters.field);row.hidden=!match;});});
   C.integration={mode:env.mode,archive:A,evidence:B,recordCount};
 })(globalThis);
 

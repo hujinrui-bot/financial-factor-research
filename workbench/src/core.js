@@ -17,7 +17,8 @@
     upper:'<path d="m6 15 6-6 6 6"/>',lower:'<path d="m6 9 6 6 6-6"/>',cube:'<path d="m12 3 8 5v8l-8 5-8-5V8zm0 9 8-4m-8 4-8-4m8 4v9"/>',note:'<path d="M7 21H4V4h13v5m-9 3 8-8 4 4-8 8-5 1z"/>',trash:'<path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14m-8 4v6m4-6v6"/>'
   };
   const icon=(name,cls='')=>`<svg aria-hidden="true" class="icon ${esc(cls)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[name]||icons.file}</svg>`;
-  const nav=[['证据与验证', [['overview','研究总览','layers'],['annual','财报与原始证据','file'],['definitions','研报定义定位','search'],['experiment','跨批复验','activity'],['forecast','模型训练对照','chart'],['lab','文档提取与复核','code']]],
+  const nav=[['科学 AI 研究', [['overview','研究总览','layers'],['science','科学 AI 方法','spark'],['data','原始数据浏览','database']]],
+    ['证据与验证', [['annual','财报与原始证据','file'],['definitions','研报定义定位','search'],['experiment','跨批复验','activity'],['forecast','模型训练对照','chart'],['lab','文档提取与复核','code']]],
     ['市场', [['quotes','行情报价','quotes','行情'],['candles','行情 K 线','candles'],['charts','图表工坊','cube'],['news','市场资讯','news']]],
     ['策略研究',[['screen','选股与回测','filter'],['formula','公式 IDE','code'],['factors','研报因子','layers'],['analysis','AI 智能分析','spark']]],
     ['投研协作',[['chat','投研对话','chat'],['bots','投研机器人','bot'],['python','Python 环境','python']]]];

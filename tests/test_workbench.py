@@ -33,6 +33,16 @@ class WorkbenchPublicationTests(unittest.TestCase):
         self.assertNotIn("/* INLINED_", english)
         self.assertEqual(json_variable(english, "window.CBEnvironment")["language"], "en")
 
+    def test_scientific_ai_and_raw_data_routes_are_in_both_generated_showcases(self):
+        for filename, language in (("docs/index.html", "zh-CN"), ("docs/en.html", "en")):
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            with self.subTest(filename=filename):
+                self.assertIn("science", page)
+                self.assertIn("data", page)
+                self.assertIn("raw-facts-table", page)
+                self.assertTrue("scientific-ai" in page.lower() if language == "en" else "科学 AI" in page)
+                self.assertEqual(json_variable(page, "window.CBEnvironment")["language"], language)
+
     def test_public_desk_keeps_original_evidence_and_exact_archived_experiments(self):
         page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
         archive = json_variable(page, "window.researchArchive")
